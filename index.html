@@ -3,36 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patchwork Preschool | Best Preschool & Summer Camps in Provo</title>
-    <meta name="description" content="Patchwork Preschool in Provo, Utah offers premier, affordable traditional Pre-K programs and exciting summer camps. Active, hands-on learning for Provo & Orem families.">
-    <meta name="keywords" content="Provo Preschools, Preschools in Provo, Orem Preschools, Preschools in Orem, Utah Preschools, Utah county preschools, Preschools near me, pre-k preschools, traditional preschools, cheap preschools, best preschool in provo, summer camps provo, kids summer camps utah county">
-    
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Patchwork Preschool | Preschool &amp; Summer Camps in Provo, Utah</title>
+    <meta name="description" content="Patchwork Preschool in Provo, Utah: traditional, hands-on pre-K for 3- and 4-year-olds since 2010, plus summer day camps for ages 3–7. Serving Provo, Orem and Utah County.">
+    <link rel="canonical" href="https://www.patchworkpreschool.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Patchwork Preschool | Provo, Utah">
+    <meta property="og:description" content="Traditional, hands-on preschool and summer day camps in Provo, Utah. Where every child is a masterpiece.">
+    <meta property="og:url" content="https://www.patchworkpreschool.com/">
+    <meta property="og:image" content="https://www.patchworkpreschool.com/images/Provo-Preschools-Community-Helper.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Quicksand', sans-serif; }
-        h1, h2, h3, h4, h5 { font-family: 'Fredoka', sans-serif; }
-        .banner-dot.active { background-color: #2563eb; }
-        
-        /* Smooth scrolling behavior for navigation link targeting */
-        html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-        
-        /* Hide scrollbars but preserve functionality within the track */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /*
-         * Camp visibility toggle:
-         * - To hide all camp-related content in July, add "camps-closed" to the <body> class.
-         * - To show camps again in January, remove "camps-closed" from the <body> class.
-         */
-        body.camps-closed [data-camp] {
-            display: none !important;
+        /* ---------- Base ---------- */
+        :root {
+            --ink: #22303C;
+            --ink-soft: #3D4B57;
+            --paper: #FFFDF7;
+            --tan: #F4F0E4;
+            --line: #DED7C3;
+            --green: #2E7D5B;
+            --green-dark: #24664A;
+            --gold: #F6C453;
+            --sky: #DDEFFA;
+            --mint: #DDF0E5;
+            --peach: #FCE7D6;
+            --butter: #FBEFC4;
+            --stitch: rgba(34, 48, 60, .26);
+            --stitch-light: rgba(255, 255, 255, .5);
+            --serif: 'Young Serif', Georgia, serif;
+            --sans: 'Outfit', system-ui, -apple-system, sans-serif;
+            --header-h: 76px;
         }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; display: block; }
+        a { color: var(--ink); }
+        a:hover { color: var(--green); }
+        h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0; }
+        p { margin: 0; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .eyebrow { font-weight: 700; letter-spacing: .16em; font-size: 13px; text-transform: uppercase; color: var(--green); }
+        .section { padding: 72px 0; }
+        .section-title { font-size: clamp(32px, 4.2vw, 48px); }
+        .center { text-align: center; }
+        .lede { font-size: 18px; color: var(--ink-soft); max-width: 620px; }
+        .center .lede { margin: 10px auto 0; }
+        .tan { background: var(--tan); border-top: 2px dashed rgba(34,48,60,.2); border-bottom: 2px dashed rgba(34,48,60,.2); }
+        .skip { position: absolute; left: -9999px; }
+        .skip:focus { left: 12px; top: 12px; z-index: 100; background: #fff; padding: 10px 16px; border-radius: 8px; }
+
+        /* Quilt stitching: a dashed line just inside the edge */
+        .stitched { outline: 2px dashed var(--stitch); outline-offset: -9px; }
+        .stitched-light { outline: 2px dashed rgba(255,253,247,.25); outline-offset: -8px; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; line-height: 1.2; transition: background .2s, transform .2s; }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-green:hover { background: var(--green-dark); color: #fff; }
+        .btn-ink { background: var(--ink); color: #fff; }
+        .btn-ink:hover { background: #111a22; color: #fff; }
+        .btn-gold { background: var(--gold); color: var(--ink); }
+        .btn-gold:hover { background: #f0b52e; color: var(--ink); }
+        .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 2px solid rgba(255,255,255,.75); }
+        .btn-ghost:hover { background: rgba(255,255,255,.26); color: #fff; }
+        .link-arrow { font-weight: 600; color: var(--green); }
+
+        /* Camp visibility toggle:
+         * - To hide all camp-related content in July, add "camps-closed" to the <body> class.
+         * - To show camps again in January, remove "camps-closed" from the <body> class. */
+        body.camps-closed [data-camp] { display: none !important; }
+
+        /* ---------- Announcement bar ---------- */
+        .announce { background: var(--green); color: #fff; text-align: center; font-weight: 600; font-size: 14px; padding: 9px 16px; }
+        .announce a { color: #fff; }
+
+        /* ---------- Sticky header ---------- */
+        .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,253,247,.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 2px dashed rgba(34,48,60,.22); }
+        .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--header-h); }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+        .brand svg { width: 44px; height: 44px; flex-shrink: 0; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1; }
+        .brand-name { font-family: var(--serif); font-size: 28px; }
+        .brand-name .brand-word2 { display: none; }
+        .brand-sub { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--green); padding-top: 5px; }
+        .main-nav { display: flex; align-items: center; gap: 20px; font-weight: 500; font-size: 16px; }
+        .main-nav a { text-decoration: none; white-space: nowrap; }
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .header-actions .btn { white-space: nowrap; }
+        @media (max-width: 1260px) { .main-nav { gap: 15px; font-size: 15px; } .brand-sub { letter-spacing: .22em; } }
+        .menu-btn { display: none; width: 46px; height: 46px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+        .menu-btn svg { width: 22px; height: 22px; }
+        .mobile-nav { display: none; }
+
+        @media (max-width: 1180px) {
+            :root { --header-h: 64px; }
+            .main-nav { display: none; }
+            .menu-btn { display: inline-flex; }
+            .brand svg { width: 34px; height: 34px; }
+            .brand-name { font-size: 21px; white-space: nowrap; }
+            .brand-name .brand-word2 { display: inline; }
+            .brand-sub { display: none; }
+            .header-actions .btn { min-height: 44px; padding: 10px 16px; font-size: 15px; }
+            .mobile-nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 2px dashed rgba(34,48,60,.22); box-shadow: 0 16px 30px rgba(34,48,60,.12); padding: 8px 24px 20px; }
+            .mobile-nav[hidden] { display: none; }
+            .mobile-nav a { display: block; padding: 14px 4px; border-bottom: 2px dashed var(--line); font-family: var(--serif); font-size: 20px; text-decoration: none; }
+            .mobile-nav a:last-child { border-bottom: 0; }
+        }
+        @media (max-width: 440px) {
+            .site-header .wrap { padding: 0 12px; }
+            .header-row { gap: 6px; }
+            .brand { gap: 6px; }
+            .brand svg { width: 24px; height: 24px; }
+            .brand-name { font-size: 16px; }
+            .header-actions { gap: 6px; }
+            .header-actions .btn { padding: 8px 12px; font-size: 13px; min-height: 40px; }
+            .menu-btn { width: 44px; height: 44px; }
+        }
+        @media (max-width: 370px) {
+            .brand svg { display: none; }
+        }
+        @media (max-width: 340px) {
+            .site-header .wrap { padding: 0 8px; }
+            .brand-name { font-size: 15px; }
+            .header-actions .btn { padding: 8px 10px; font-size: 12px; }
+            .menu-btn { width: 42px; height: 42px; }
+        }
+
+        /* ---------- Hero slideshow ---------- */
+        .hero { padding-top: 24px; }
+        .hero-frame { position: relative; height: clamp(520px, 62vh, 640px); border-radius: 32px; overflow: hidden; background: var(--ink); }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+        .slide.is-active { opacity: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-tint { position: absolute; inset: 0; background: rgba(20,28,36,.45); }
+        .hero-stitch { position: absolute; inset: 14px; border: 2px dashed var(--stitch-light); border-radius: 22px; pointer-events: none; }
+        .hero-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 48px 40px 90px; color: #fff; }
+        .hero-pill { font-weight: 600; letter-spacing: .18em; font-size: 13px; background: rgba(20,28,36,.6); padding: 8px 16px; border-radius: 999px; }
+        .hero h1 { font-size: clamp(40px, 6.2vw, 74px); line-height: 1.05; max-width: 880px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+        .squiggle { position: relative; white-space: nowrap; }
+        .squiggle svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 16px; }
+        .hero-sub { font-size: 20px; font-weight: 500; margin-top: 8px; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+        .hero-controls { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+        .dot { width: 30px; height: 30px; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .dot span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: rgba(255,255,255,.35); transition: background .3s; }
+        .dot[aria-current="true"] span { background: var(--gold); }
+        .pause-btn { margin-left: 8px; height: 32px; border-radius: 999px; border: 2px solid rgba(255,255,255,.75); background: rgba(20,28,36,.4); color: #fff; font: 600 13px var(--sans); padding: 0 14px; cursor: pointer; }
+        @media (max-width: 640px) {
+            .hero { padding: 12px 12px 0; }
+            .hero .wrap { padding: 0; }
+            .hero-frame { height: 560px; border-radius: 26px; }
+            .hero-stitch { inset: 10px; border-radius: 18px; }
+            .hero-copy { justify-content: flex-end; padding: 24px 22px 76px; gap: 12px; }
+            .hero-pill { font-size: 11px; letter-spacing: .14em; }
+            .hero-sub { font-size: 16px; margin-top: 4px; }
+            .hero-ctas { width: 100%; flex-direction: column; }
+            .hero-ctas .btn { width: 100%; }
+            .hero-controls { bottom: 16px; }
+        }
+
+        /* ---------- Quick facts ---------- */
+        .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 24px 0 56px; }
+        .fact { border-radius: 22px; padding: 22px; }
+        .fact strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
+        .fact span { color: var(--ink-soft); font-size: 16px; }
+        @media (max-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fact { padding: 18px; } .fact strong { font-size: 22px; } .fact span { font-size: 14px; } }
+
+        /* ---------- Pillars ---------- */
+        .pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+        .pillar { background: var(--paper); border-radius: 26px; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+        .arch { aspect-ratio: 4 / 3; border-radius: 120px 120px 16px 16px; overflow: hidden; background: var(--sky); }
+        .arch img { width: 100%; height: 100%; object-fit: cover; }
+        .pillar-body { padding: 0 8px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .pillar-num { font-family: var(--serif); font-size: 30px; line-height: 1; }
+        .pillar h3 { font-size: 24px; }
+        .pillar p { color: var(--ink-soft); line-height: 1.6; }
+        .pillar .link-arrow { margin-top: auto; }
+        @media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+
+        /* ---------- Classes ---------- */
+        .programs { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
+        .program { border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 18px; outline-offset: -12px; }
+        .program-prek { flex: 3 1 520px; min-width: 0; background: var(--sky); }
+        .program-explorers { flex: 2 1 320px; min-width: 0; background: var(--mint); }
+        .program h3 { font-size: 38px; margin-top: 6px; }
+        .program .note { color: var(--ink-soft); margin-top: 6px; }
+        .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .time-card { background: #fff; border-radius: 20px; padding: 20px; }
+        .time-card b { display: block; }
+        .time-card .t { color: var(--ink-soft); }
+        .price { font-family: var(--serif); font-size: 30px; margin-top: 10px; line-height: 1.2; }
+        .price small { font-family: var(--sans); font-size: 14px; color: var(--ink-soft); }
+        .program .btn { align-self: flex-start; margin-top: auto; }
+        @media (max-width: 560px) { .program { padding: 26px 22px; } .program h3 { font-size: 30px; } }
+
+        /* ---------- Camps ---------- */
+        .camps { background: var(--ink); color: var(--paper); }
+        .camps-head { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; }
+        .camps-head .eyebrow { color: var(--gold); }
+        .camps h2 { font-size: clamp(36px, 4.8vw, 52px); color: #fff; margin: 8px 0 12px; }
+        .camps-intro { flex: 1 1 460px; min-width: 0; }
+        .camps-intro p { color: #D5DEE5; font-size: 18px; max-width: 560px; }
+        .camps-price { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+        .camps-price .big { font-family: var(--serif); font-size: 40px; color: #fff; line-height: 1.1; }
+        .camps-price .big small { font-family: var(--sans); font-size: 16px; color: #D5DEE5; }
+        .camp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+        .camp { background: #2D3D4B; border-radius: 20px; padding: 16px 18px; text-decoration: none; color: #fff; display: flex; gap: 14px; align-items: center; }
+        .camp:hover { background: #354858; color: #fff; }
+        .camp-icon { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,253,247,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 30px; line-height: 1; }
+        .camp-icon img { width: 44px; height: 44px; object-fit: contain; }
+        .camp-date { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .camp-name { font-family: var(--serif); font-size: 19px; line-height: 1.25; }
+        .camp-note { margin-top: 20px; color: #D5DEE5; font-size: 15px; }
+        @media (max-width: 1000px) { .camp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 520px) { .camp-grid { grid-template-columns: 1fr; } }
+
+        /* ---------- Teachers ---------- */
+        .teachers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+        .teacher { background: #fff; border-radius: 28px; padding: 28px; display: flex; gap: 24px; align-items: center; outline-offset: -10px; }
+        .teacher-photo { width: 170px; height: 210px; border-radius: 120px 120px 20px 20px; overflow: hidden; flex-shrink: 0; background: var(--peach); }
+        .teacher-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .teacher h3 { font-size: 30px; }
+        .teacher .role { font-weight: 600; color: var(--green); margin: 4px 0 10px; }
+        .teacher p { color: var(--ink-soft); }
+        @media (max-width: 900px) { .teachers { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .teacher { flex-direction: column; text-align: center; } }
+
+        /* ---------- Parent Library (blog) ---------- */
+        .library-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; }
+        .library-head h2 { margin-top: 6px; }
+        .library { display: flex; flex-wrap: wrap; gap: 32px; }
+        .feature { flex: 1 1 440px; min-width: 0; background: var(--paper); border-radius: 30px; padding: 18px 18px 26px; display: flex; flex-direction: column; gap: 14px; outline-offset: -8px; }
+        .feature-img { aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; }
+        .feature-img img { width: 100%; height: 100%; object-fit: cover; }
+        .feature-body { padding: 0 8px; display: flex; flex-direction: column; gap: 10px; }
+        .feature .eyebrow { color: #B8541A; font-size: 12px; }
+        .feature h3 { font-size: 32px; }
+        .feature p { color: var(--ink-soft); }
+        .post-list { flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; }
+        .post-list li { display: flex; gap: 18px; padding: 14px 0; border-bottom: 2px dashed var(--line); align-items: baseline; }
+        .post-num { font-family: var(--serif); font-size: 20px; color: var(--green); min-width: 30px; }
+        .post-title { font-size: 17px; font-weight: 500; line-height: 1.4; }
+        .soon { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: #fff; border-radius: 999px; padding: 2px 8px; vertical-align: 2px; }
+        @media (max-width: 560px) { .feature h3 { font-size: 26px; } }
+
+        /* ---------- FAQ ---------- */
+        .faq { max-width: 860px; }
+        .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+        .faq details { background: #fff; border-radius: 22px; padding: 22px 26px; outline-offset: -7px; }
+        .faq summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 21px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: '+'; font-family: var(--sans); font-size: 26px; color: var(--green); line-height: 1; transition: transform .2s; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq details p { margin-top: 12px; color: var(--ink-soft); }
+        @media (max-width: 560px) { .faq summary { font-size: 18px; } .faq details { padding: 18px 20px; } }
+
+        /* ---------- Contact / footer ---------- */
+        .site-footer { background: var(--green); color: #fff; }
+        .site-footer a { color: #fff; }
+        .footer-main { display: flex; flex-wrap: wrap; gap: 40px; padding: 72px 0 32px; }
+        .footer-cta { flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+        .footer-cta h2 { font-size: clamp(34px, 4vw, 46px); }
+        .footer-cta p { color: #E1F1E8; max-width: 460px; }
+        .footer-phone { font-family: var(--serif); font-size: 30px; }
+        .footer-visit { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .footer-visit .muted { color: #E1F1E8; }
+        .footer-social { display: flex; gap: 16px; font-weight: 600; padding-top: 8px; }
+        .footer-map { flex: 1 1 260px; min-width: 0; border-radius: 24px; overflow: hidden; outline: 2px dashed rgba(255,255,255,.45); outline-offset: -9px; align-self: flex-start; }
+        .footer-map img { width: 100%; }
+        .footer-bottom { border-top: 2px dashed rgba(255,255,255,.3); padding: 18px 0 28px; font-size: 13px; color: #E1F1E8; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+        .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     </style>
 
     <script type="application/ld+json">
@@ -40,10 +289,11 @@
       "@context": "https://schema.org",
       "@type": "Preschool",
       "name": "Patchwork Preschool",
-      "image": "https://www.patchworkpreschool.com/logo.png",
+      "image": "https://www.patchworkpreschool.com/images/Provo-Preschools-Community-Helper.png",
       "@id": "https://www.patchworkpreschool.com",
       "url": "https://www.patchworkpreschool.com",
       "telephone": "+1-801-836-7904",
+      "email": "rebecca@patchworkpreschool.com",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -64,780 +314,453 @@
         "opens": "09:00",
         "closes": "15:00"
       },
+      "areaServed": ["Provo", "Orem", "Utah County"],
       "sameAs": [
-        "https://www.instagram.com/patchworkpreschool"
+        "https://www.instagram.com/patchworkpreschool",
+        "https://www.facebook.com/pwpreschool"
       ],
-      "description": "The best traditional preschool in Provo and Utah County. Providing affordable Pre-K hands-on education, kindergarten preparation, and summer camps near Orem, Provo and Springville."
+      "description": "A traditional, hands-on preschool in Provo, Utah, teaching since 2010. Pre-K Prep for 4-year-olds, Early Explorers for 3-year-olds, and summer day camps for ages 3 to 7, serving Provo, Orem and Utah County."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What are the age requirements for enrollment?", "acceptedAnswer": {"@type": "Answer", "text": "School-year preschool classes are for children ages 3 to 5. Summer Day Camps welcome children ages 3 to 7. All children must be fully potty-trained before their first day."}},
+        {"@type": "Question", "name": "What is your student-to-teacher ratio?", "acceptedAnswer": {"@type": "Answer", "text": "We keep small groups, with a ratio well below local guidelines, so every child receives individualized attention during lessons and group activities."}},
+        {"@type": "Question", "name": "How do snack schedules and materials work?", "acceptedAnswer": {"@type": "Answer", "text": "Learning materials, seasonal crafting supplies and healthy daily snacks are included in tuition. There are no supply lists."}},
+        {"@type": "Question", "name": "Can we schedule a classroom tour?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Call or text (801) 836-7904 and we will find a convenient morning or afternoon to show you the classroom and introduce you to our teachers."}}
+      ]
     }
     </script>
 </head>
 <!--
     Camp toggle instructions:
-    - Camps visible: keep the body class as-is.
+    - Camps visible: keep the body tag as-is.
     - Camps hidden: add camps-closed to the body class, like this:
-      <body class="bg-sky-50/20 text-slate-800 antialiased camps-closed">
+      <body class="camps-closed">
 -->
-<body class="bg-sky-50/20 text-slate-800 antialiased">
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <div class="bg-blue-600 text-white text-center py-2 px-4 text-sm font-bold shadow-sm flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-6">
-        <span>🎨 Now Touring for Fall 2026<span data-camp> & Registering for Summer Camps</span>!</span>
-        <a href="tel:8018367904" class="underline hover:text-sky-200">Call or Text: (801) 836-7904</a>
+    <div class="announce">
+        Now touring for Fall 2026<span data-camp> and registering for Summer Camps</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
     </div>
 
-    <header class="sticky top-0 bg-white/95 backdrop-blur-md shadow-md z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-2">
-                <span class="text-3xl font-bold bg-gradient-to-r from-blue-600 via-sky-500 to-amber-500 bg-clip-text text-transparent">Patchwork Preschool</span>
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="#" class="brand" aria-label="Patchwork Preschool, back to top">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="1" y="1" width="18" height="18" rx="4" fill="#3B6FB6"/>
+                    <rect x="21" y="1" width="18" height="18" rx="4" fill="#F6C453"/>
+                    <rect x="1" y="21" width="18" height="18" rx="4" fill="#2E7D5B"/>
+                    <rect x="21" y="21" width="18" height="18" rx="4" fill="#E8742E"/>
+                    <g fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2" opacity=".85">
+                        <rect x="3.5" y="3.5" width="13" height="13" rx="2.5"/>
+                        <rect x="23.5" y="3.5" width="13" height="13" rx="2.5"/>
+                        <rect x="3.5" y="23.5" width="13" height="13" rx="2.5"/>
+                        <rect x="23.5" y="23.5" width="13" height="13" rx="2.5"/>
+                    </g>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">Patchwork<span class="brand-word2"> Preschool</span></span>
+                    <span class="brand-sub">PRESCHOOL · PROVO</span>
+                </span>
             </a>
-            <nav class="hidden lg:flex items-center gap-8 font-semibold text-blue-900">
-                <a href="#about" class="hover:text-blue-600 transition">Our Mission</a>
-                <a href="#classes" class="hover:text-blue-600 transition">Classes & Pricing</a>
-                <a href="#camps" data-camp class="hover:text-blue-600 transition">Summer Camps</a>
-                <a href="#staff" class="hover:text-blue-600 transition">Meet Our Staff</a>
-                <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
-                <a href="#contact" class="hover:text-blue-600 transition">Contact Us</a>
+
+            <nav class="main-nav" aria-label="Main">
+                <a href="#about">Our Mission</a>
+                <a href="#classes">Classes</a>
+                <a href="#camps" data-camp>Summer Camps</a>
+                <a href="#staff">Teachers</a>
+                <a href="#library">Parent Library</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
             </nav>
-            <div>
-                <a href="tel:8018367904" class="bg-blue-600 text-white font-bold px-6 py-3 rounded-full hover:bg-blue-700 transition shadow-md block text-center text-sm">
-                    Schedule a Tour
-                </a>
+
+            <div class="header-actions">
+                <a href="tel:8018367904" class="btn btn-ink">Schedule a Tour</a>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="menu-icon" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
             </div>
         </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
+            <a href="#about">Our Mission</a>
+            <a href="#classes">Classes &amp; Pricing</a>
+            <a href="#camps" data-camp>Summer Camps</a>
+            <a href="#staff">Meet Our Teachers</a>
+            <a href="#library">Parent Library</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
     </header>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 mb-2">
-        <div class="relative bg-slate-900 h-[50vh] sm:h-[60vh] lg:h-[52vh] rounded-[2rem] shadow-xl overflow-hidden">
-            <div id="hero-carousel" class="absolute inset-0 w-full h-full">
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-100 transition-opacity duration-1000">
-                    <img src="images/Orem Preschool Playing.JPG" alt="Children playing together" class="w-full h-full object-cover">
-                </div>
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
-                    <img src="images/Our Favorite preschool in utah.JPG" alt="Happy preschool children" class="w-full h-full object-cover">
-                </div>
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
-                    <img src="images/Provo Preschool playing.JPG" alt="Provo preschool learning" class="w-full h-full object-cover">
-                </div>
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
-                    <img src="images/Top Preschools in Utah.JPG" alt="Structured play" class="w-full h-full object-cover">
-                </div>
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
-                    <img src="images/Top-rated-Provo-Preschools.jpg" alt="Active children" class="w-full h-full object-cover">
-                </div>
-                <div class="carousel-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
-                    <img src="images/Provo-Preschools-Community-Helper.png" alt="Preschoolers meeting community helper" class="w-full h-full object-cover">
+    <main id="main">
+
+        <!-- Hero slideshow: the same six photos the site already uses. -->
+        <section class="hero" aria-label="Welcome">
+            <div class="wrap">
+                <div class="hero-frame">
+                    <div class="slide is-active"><img src="images/Provo-Preschools-Community-Helper.png" alt="Preschoolers meeting a firefighter during community helper day" fetchpriority="high"></div>
+                    <div class="slide"><img src="images/Orem%20Preschool%20Playing.JPG" alt="Children playing together under a parachute" loading="lazy"></div>
+                    <div class="slide"><img src="images/Our%20Favorite%20preschool%20in%20utah.JPG" alt="Happy preschool child exploring" loading="lazy"></div>
+                    <div class="slide"><img src="images/Provo%20Preschool%20playing.JPG" alt="Preschoolers on an outdoor learning adventure" loading="lazy"></div>
+                    <div class="slide"><img src="images/Top%20Preschools%20in%20Utah.JPG" alt="Children dancing during structured play" loading="lazy"></div>
+                    <div class="slide"><img src="images/Top-rated-Provo-Preschools.jpg" alt="Active preschoolers looking through paper telescopes" loading="lazy"></div>
+
+                    <div class="hero-tint" aria-hidden="true"></div>
+                    <div class="hero-stitch" aria-hidden="true"></div>
+
+                    <div class="hero-copy">
+                        <p class="hero-pill">A TRADITIONAL, HANDS-ON PRESCHOOL SINCE 2010</p>
+                        <h1>Where every child is a <span class="squiggle">masterpiece.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C60 2 110 18 160 9s100-6 136 2" fill="none" stroke="#F6C453" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+                        <p class="hero-sub">Patchwork Preschool<span data-camp> &amp; Summer Camps</span> · Provo, Utah</p>
+                        <div class="hero-ctas">
+                            <a href="tel:8018367904" class="btn btn-green">Call/Text to Enroll Now</a>
+                            <a href="#camps" data-camp class="btn btn-ghost">Explore Summer Camps</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-controls">
+                        <button class="dot" type="button" aria-label="Show photo 1" aria-current="true"><span></span></button>
+                        <button class="dot" type="button" aria-label="Show photo 2"><span></span></button>
+                        <button class="dot" type="button" aria-label="Show photo 3"><span></span></button>
+                        <button class="dot" type="button" aria-label="Show photo 4"><span></span></button>
+                        <button class="dot" type="button" aria-label="Show photo 5"><span></span></button>
+                        <button class="dot" type="button" aria-label="Show photo 6"><span></span></button>
+                        <button class="pause-btn" type="button" aria-label="Pause slideshow">Pause</button>
+                    </div>
                 </div>
             </div>
-            <div class="absolute inset-0 bg-black/40"></div>
-            <div class="relative z-10 w-full h-full px-6 flex flex-col justify-center text-center items-center">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-4xl">
-                    Where every child is <span class="text-sky-300">a masterpiece.</span>
-                </h1>
-                <p class="text-xl sm:text-2xl text-white font-bold mt-4 tracking-wide">
-                    Patchwork Preschool<span data-camp> & Summer Camps</span>
-                </p>
-                <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                    <a href="tel:8018367904" class="bg-blue-600 text-white font-bold px-8 py-4 rounded-full hover:bg-blue-700 transition text-center shadow-lg text-base transform hover:-translate-y-0.5">
-                        Call/Text to Enroll Now
+        </section>
+
+        <div class="wrap">
+            <div class="facts">
+                <div class="fact stitched" style="background:var(--sky)"><strong>Ages 3–5</strong><span>Pre-K Prep &amp; Early Explorers</span></div>
+                <div class="fact stitched" style="background:var(--peach)"><strong>From $140</strong><span>Per month, snacks &amp; supplies included</span></div>
+                <div class="fact stitched" style="background:var(--mint)"><strong>Since 2010</strong><span>Teaching preschool in Provo</span></div>
+                <div class="fact stitched" style="background:var(--butter)"><strong>Mon–Fri</strong><span>9:00 AM – 3:00 PM</span></div>
+            </div>
+        </div>
+
+        <!-- Our Mission -->
+        <section id="about" class="section tan">
+            <div class="wrap">
+                <h2 class="section-title center">Building a foundation of learning through…</h2>
+                <div class="pillars">
+                    <article class="pillar stitched">
+                        <div class="arch"><img src="images/Love%20learning%20at%20Patchwork%20preschool.JPG" alt="Child showing a dinosaur card during a lesson" loading="lazy"></div>
+                        <div class="pillar-body">
+                            <span class="pillar-num" style="color:#B8541A">01</span>
+                            <h3>Individual Focus</h3>
+                            <p>We believe every early learner is important and deserves specialized attention. Small groups let our teachers pace each day to your child's unique emotional and cognitive milestones.</p>
+                            <a href="#contact" class="link-arrow">Learn about specialized attention →</a>
+                        </div>
+                    </article>
+                    <article class="pillar stitched">
+                        <div class="arch" style="background:var(--mint)"><img src="images/Best%20Preschools%20in%20Provo.JPG" alt="Preschooler trying on a firefighter helmet with classmates" loading="lazy"></div>
+                        <div class="pillar-body">
+                            <span class="pillar-num" style="color:var(--green)">02</span>
+                            <h3>Teaching Core Subjects</h3>
+                            <p>Our balanced curriculum covers age-appropriate reading, early writing, foundational math, introductory science, music, art and vital peer-to-peer social skills.</p>
+                            <a href="#classes" class="link-arrow">View Pre-K schedules →</a>
+                        </div>
+                    </article>
+                    <article class="pillar stitched">
+                        <div class="arch" style="background:var(--butter)"><img src="images/Top%20preschool%20in%20utah%20valley.JPG" alt="Two children examining a shell with a magnifying glass" loading="lazy"></div>
+                        <div class="pillar-body">
+                            <span class="pillar-num" style="color:#2B5C7A">03</span>
+                            <h3>Hands-On Learning</h3>
+                            <p>We believe in traditional "learning by doing": tactile sensory experiences, cooperative play and custom discovery projects that keep active preschoolers engaged.</p>
+                            <a href="#camps" data-camp class="link-arrow">Explore summer programming →</a>
+                        </div>
+                    </article>
+                    <article class="pillar stitched">
+                        <div class="arch" style="background:var(--peach)"><img src="images/Utah%20Provo%20Preschool.JPG" alt="Smiling preschooler in a classroom" loading="lazy" style="object-position:top"></div>
+                        <div class="pillar-body">
+                            <span class="pillar-num" style="color:#8A3F12">04</span>
+                            <h3>Safety &amp; Wellness</h3>
+                            <p>Careful hygiene routines and continuous, direct supervision in a clean classroom give parents complete peace of mind.</p>
+                            <a href="tel:8018367904" class="link-arrow">Schedule a site visit →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classes & Pricing -->
+        <section id="classes" class="section">
+            <div class="wrap">
+                <div class="center">
+                    <h2 class="section-title">Two programs, four class times</h2>
+                    <p class="lede">Learning materials, seasonal craft supplies and healthy daily snacks are included in tuition. Children must be potty-trained.</p>
+                </div>
+                <div class="programs">
+                    <div class="program program-prek stitched">
+                        <div>
+                            <span class="eyebrow" style="color:#2B5C7A">Age 4 · One year before kindergarten</span>
+                            <h3>Pre-K Prep</h3>
+                            <p class="note">Must be 4 by the first day of school.</p>
+                        </div>
+                        <div class="times">
+                            <div class="time-card"><b>Mon · Wed · Fri</b><span class="t">9:00 – 11:30 AM</span><div class="price">$180<small> / month</small></div></div>
+                            <div class="time-card"><b>Mon · Wed · Fri</b><span class="t">12:30 – 3:00 PM</span><div class="price">$180<small> / month</small></div></div>
+                            <div class="time-card"><b>Tue · Thu</b><span class="t">12:30 – 3:00 PM</span><div class="price">$140<small> / month</small></div></div>
+                        </div>
+                        <a href="#contact" class="btn btn-ink">Enroll in Pre-K Prep</a>
+                    </div>
+                    <div class="program program-explorers stitched">
+                        <div>
+                            <span class="eyebrow">Age 3 · Two years before kindergarten</span>
+                            <h3>Early Explorers</h3>
+                            <p class="note">Must be 3 by the first day.</p>
+                        </div>
+                        <div class="time-card"><b>Tue · Thu</b><span class="t">9:00 – 11:30 AM</span><div class="price">$150<small> / month</small></div></div>
+                        <a href="#contact" class="btn btn-ink">Enroll in Early Explorers</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summer Camps -->
+        <section id="camps" data-camp class="section camps">
+            <div class="wrap">
+                <div class="camps-head">
+                    <div class="camps-intro">
+                        <span class="eyebrow">Summer Day Camps · Ages 3–7</span>
+                        <h2>Adventure awaits!</h2>
+                        <p>Keep the learning, playing and socializing alive all summer. Choose a morning (9:00 AM – 12:00 PM) or afternoon (1:00 – 4:00 PM) window for any camp theme. Snacks and materials are included.</p>
+                    </div>
+                    <div class="camps-price">
+                        <div class="big">$35 <small>per camp · $30 each for 3+ days</small></div>
+                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0" target="_blank" rel="noopener" class="btn btn-gold">Sign Up Here</a>
+                    </div>
+                </div>
+
+                <div class="camp-grid">
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon"><img src="images/Provo-Preschool-Safari.png" alt="" loading="lazy"></span>
+                        <span><span class="camp-date" style="color:#F6C453">June 2</span><span class="camp-name">Backyard Safari</span></span>
                     </a>
-                    <a href="#camps" data-camp class="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold px-8 py-4 rounded-full hover:bg-white/20 transition text-center shadow-sm text-base">
-                        Explore Summer Camps
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon" aria-hidden="true">🎨</span>
+                        <span><span class="camp-date" style="color:#8FD3B0">June 4</span><span class="camp-name">Messy Art Madness</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon" aria-hidden="true">⛺</span>
+                        <span><span class="camp-date" style="color:#9CCBEA">June 9</span><span class="camp-name">Camping Adventure</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon"><img src="images/Provo-Preschool-Superhero.png" alt="" loading="lazy"></span>
+                        <span><span class="camp-date" style="color:#F3A26B">June 11</span><span class="camp-name">Superhero Training</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon" aria-hidden="true">🧪</span>
+                        <span><span class="camp-date" style="color:#F6C453">June 16</span><span class="camp-name">Summer Science Splash</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon"><img src="images/Provo-Preschool-Music.png" alt="" loading="lazy"></span>
+                        <span><span class="camp-date" style="color:#8FD3B0">June 18</span><span class="camp-name">Music Makers Party</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon" aria-hidden="true">📦</span>
+                        <span><span class="camp-date" style="color:#9CCBEA">June 23</span><span class="camp-name">Anything But a Box</span></span>
+                    </a>
+                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
+                        <span class="camp-icon" aria-hidden="true">🔦</span>
+                        <span><span class="camp-date" style="color:#F3A26B">June 25</span><span class="camp-name">Shadow &amp; Light Lab</span></span>
                     </a>
                 </div>
+                <p class="camp-note">Drop-off camps run individually on the dates above. Tap a camp or "Sign Up Here" to reserve dates in our secure parent registration portal.</p>
             </div>
-            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-                <button class="banner-dot active w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(0)"></button>
-                <button class="banner-dot w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(1)"></button>
-                <button class="banner-dot w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(2)"></button>
-                <button class="banner-dot w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(3)"></button>
-                <button class="banner-dot w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(4)"></button>
-                <button class="banner-dot w-3 h-3 rounded-full bg-white/60 hover:bg-white" onclick="showSlide(5)"></button>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="relative bg-slate-50 pt-4 lg:pt-8 pb-0 -mt-1">
-        
-        <div class="hidden md:block relative h-[300vh] max-w-7xl mx-auto px-6">
-            <div class="sticky -top-6 h-[calc(100vh-10rem)] flex flex-col justify-center py-2">
-                
-                <div class="text-center max-w-5xl mx-auto mb-6">
-                    <h2 class="text-2xl sm:text-3xl lg:text-5xl lg:leading-tight font-bold text-blue-900 mt-1">Building a Foundation of Learning Through</h2>
+        <!-- Teachers -->
+        <section id="staff" class="section">
+            <div class="wrap">
+                <div class="center">
+                    <h2 class="section-title">Meet our teachers</h2>
+                    <p class="lede">Experienced local teachers committed to your child's safety and happiness.</p>
                 </div>
-
-                <div class="flex justify-center mb-6">
-                    <div id="showcase-tabs" class="inline-flex justify-center gap-2 bg-slate-200/80 p-1.5 rounded-full border border-slate-300/60 shadow-inner w-full max-w-5xl overflow-x-auto no-scrollbar">
-                        <button onclick="scrollToStep(1)" data-step="1" class="showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 bg-blue-600 text-white shadow-sm">
-                            <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-                            Individual Focus
-                        </button>
-                        <button onclick="scrollToStep(2)" data-step="2" class="showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 text-slate-700 hover:text-blue-600">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                            Teaching Core Subjects
-                        </button>
-                        <button onclick="scrollToStep(3)" data-step="3" class="showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 text-slate-700 hover:text-blue-600">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                            Hands-On Learning
-                        </button>
-                        <button onclick="scrollToStep(4)" data-step="4" class="showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 text-slate-700 hover:text-blue-600">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                            Safety & Wellness
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-6 lg:gap-10 items-center h-[45vh] min-h-[320px] w-full relative">
-                    
-                    <div class="relative h-full w-full flex items-center">
-                        <div id="info-panel-1" class="showcase-info-panel bg-white rounded-[2rem] p-8 shadow-md border border-blue-100/50 space-y-4 absolute inset-x-0 transition-all duration-500 opacity-100 translate-y-0 pointer-events-auto">
-                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-950 leading-tight">Individual Focus</h4>
-                            <p class="text-slate-600 text-sm lg:text-base leading-relaxed">We believe every early learner is highly important and requires specialized attention. Our small group dynamic ensures our certified childhood instructors map daily curriculum speeds to your child's unique emotional and cognitive milestones.</p>
-                            <a href="#contact" class="inline-block bg-blue-600 text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-sm mt-1">Learn About Specialized Attention</a>
-                        </div>
-
-                        <div id="info-panel-2" class="showcase-info-panel bg-white rounded-[2rem] p-8 shadow-md border border-blue-100/50 space-y-4 absolute inset-x-0 transition-all duration-500 opacity-0 translate-y-4 pointer-events-none">
-                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-950 leading-tight">Teaching Core Subjects</h4>
-                            <p class="text-slate-600 text-sm lg:text-base leading-relaxed">Our balanced preparatory academic curriculum focuses on age-appropriate reading, early writing development, foundational mathematics, introductory science, music, art, and vital peer-to-peer social skills.</p>
-                            <a href="#classes" class="inline-block bg-blue-600 text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-sm mt-1">View Pre-K Schedules</a>
-                        </div>
-
-                        <div id="info-panel-3" class="showcase-info-panel bg-white rounded-[2rem] p-8 shadow-md border border-blue-100/50 space-y-4 absolute inset-x-0 transition-all duration-500 opacity-0 translate-y-4 pointer-events-none">
-                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-950 leading-tight">Hands-On Learning</h4>
-                            <p class="text-slate-600 text-sm lg:text-base leading-relaxed">We passionately advocate for traditional "learning by doing." We empower active preschool students through a rich variety of immersive, tactile sensory experiences, cooperative play setups, and custom discovery projects.</p>
-                            <a href="#camps" data-camp class="inline-block bg-blue-600 text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-sm mt-1">Explore Summer Programming</a>
-                        </div>
-
-                        <div id="info-panel-4" class="showcase-info-panel bg-white rounded-[2rem] p-8 shadow-md border border-blue-100/50 space-y-4 absolute inset-x-0 transition-all duration-500 opacity-0 translate-y-4 pointer-events-none">
-                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-950 leading-tight">Safety & Wellness</h4>
-                            <p class="text-slate-600 text-sm lg:text-base leading-relaxed">Every square inch of our classroom facility balances stringent clinical hygiene tracking and continuous direct safety monitoring to give local parents complete structural peace of mind.</p>
-                            <a href="tel:8018367904" class="inline-block bg-blue-600 text-white font-bold text-sm px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-sm mt-1">Schedule Site Visit</a>
-                        </div>
-                    </div>
-
-                    <div id="showcase-image-frame" class="relative w-full h-full overflow-hidden shadow-md border border-slate-100 bg-slate-100 transition-all duration-700 rounded-tl-[6rem] rounded-br-[6rem]">
-                        <img id="info-img-1" src="images/Love learning at Patchwork preschool.JPG" alt="Children reading books" class="showcase-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100 z-10">
-                        <img id="info-img-2" src="images/Best Preschools in Provo.JPG" alt="Experienced teachers in classroom environment" class="showcase-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0 z-0">
-                        <img id="info-img-3" src="images/Top preschool in utah valley.JPG" alt="Structured kindergarten preparatory assignments" class="showcase-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0 z-0">
-                        <img id="info-img-4" src="images/Utah Provo Preschool.JPG" alt="Safe and clean classroom environment" class="showcase-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0 z-0">
-                    </div>
-                </div>
-            </div>
-
-            <div id="scroll-marker-1" class="absolute top-0 h-[75vh] w-full pointer-events-none"></div>
-            <div id="scroll-marker-2" class="absolute top-[75vh] h-[75vh] w-full pointer-events-none"></div>
-            <div id="scroll-marker-3" class="absolute top-[150vh] h-[75vh] w-full pointer-events-none"></div>
-            <div id="scroll-marker-4" class="absolute top-[225vh] h-[75vh] w-full pointer-events-none"></div>
-        </div>
-
-        <div class="block md:hidden px-4 pb-24 space-y-12">
-            <div class="sticky top-0 bg-slate-50/95 backdrop-blur-md pt-6 pb-4 z-40 text-center border-b border-slate-200/60">
-                <h2 class="text-xl font-bold text-blue-900 mt-1">Building a Foundation of Learning Through</h2>
-            </div>
-            <div class="space-y-6 relative">
-                <!-- Mobile-only stacked cards: staggered sticky top values leave each previous title visible. -->
-                <div class="sticky top-[7.25rem] z-10 bg-white rounded-3xl border border-blue-100/80 shadow-lg overflow-hidden flex flex-col transition duration-300">
-                    <div class="pt-6 px-6 pb-4">
-                        <h4 class="text-xl font-bold text-blue-950">Individual Focus</h4>
-                    </div>
-                    <div class="h-64 w-full bg-slate-100">
-                        <img src="images/Love learning at Patchwork preschool.JPG" alt="Children reading books" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">We believe every early learner is highly important and requires specialized attention. Our small group dynamic ensures our certified childhood instructors map daily curriculum speeds to your child's unique emotional and cognitive milestones.</p>
-                        <div class="pt-2">
-                            <a href="#contact" class="inline-block w-full text-center bg-blue-600 text-white font-bold text-xs px-5 py-3 rounded-xl hover:bg-blue-700 transition shadow-xs">Learn About Specialized Attention</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="sticky top-[10.75rem] z-20 bg-white rounded-3xl border border-blue-100/80 shadow-lg overflow-hidden flex flex-col transition duration-300">
-                    <div class="pt-6 px-6 pb-4">
-                        <h4 class="text-xl font-bold text-blue-950">Teaching Core Subjects</h4>
-                    </div>
-                    <div class="h-64 w-full bg-slate-100">
-                        <img src="images/Best Preschools in Provo.JPG" alt="Experienced teachers in classroom environment" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Our balanced preparatory academic curriculum focuses on age-appropriate reading, early writing development, foundational mathematics, introductory science, music, art, and vital peer-to-peer social skills.</p>
-                        <div class="pt-2">
-                            <a href="#classes" class="inline-block w-full text-center bg-blue-600 text-white font-bold text-xs px-5 py-3 rounded-xl hover:bg-blue-700 transition shadow-xs">View Pre-K Schedules</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="sticky top-[14.25rem] z-30 bg-white rounded-3xl border border-blue-100/80 shadow-lg overflow-hidden flex flex-col transition duration-300">
-                    <div class="pt-6 px-6 pb-4">
-                        <h4 class="text-xl font-bold text-blue-950">Hands-On Learning</h4>
-                    </div>
-                    <div class="h-64 w-full bg-slate-100">
-                        <img src="images/Orem Utah Preschool.JPG" alt="Structured kindergarten preparatory assignments" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">We passionately advocate for traditional "learning by doing." We empower active preschool students through a rich variety of immersive, tactile sensory experiences, cooperative play setups, and custom discovery projects.</p>
-                        <div class="pt-2">
-                            <a href="#camps" data-camp class="inline-block w-full text-center bg-blue-600 text-white font-bold text-xs px-5 py-3 rounded-xl hover:bg-blue-700 transition shadow-xs">Explore Summer Programming</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="sticky top-[17.75rem] z-40 bg-white rounded-3xl border border-blue-100/80 shadow-lg overflow-hidden flex flex-col transition duration-300">
-                    <div class="pt-6 px-6 pb-4">
-                        <h4 class="text-xl font-bold text-blue-950">Safety & Wellness</h4>
-                    </div>
-                    <div class="h-64 w-full bg-slate-100">
-                        <img src="images/Utah Provo Preschool.JPG" alt="Safe and clean classroom environment" class="w-full h-full object-cover object-top">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Every square inch of our classroom facility balances stringent clinical hygiene tracking and continuous direct safety monitoring to give local parents complete structural peace of mind.</p>
-                        <div class="pt-2">
-                            <a href="tel:8018367904" class="inline-block w-full text-center bg-blue-600 text-white font-bold text-xs px-5 py-3 rounded-xl hover:bg-blue-700 transition shadow-xs">Schedule Site Visit</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="classes" class="pt-2 pb-12 lg:pt-4 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-                
-                <div class="bg-white rounded-3xl p-8 border-2 border-blue-100 flex flex-col justify-between shadow-xs hover:shadow-lg transition duration-300">
-                    <div class="space-y-5">
+                <div class="teachers">
+                    <div class="teacher stitched">
+                        <div class="teacher-photo"><img src="images/Preschool-in-Provo-Rebecca.jpg" alt="Miss Rebecca, owner and head teacher" loading="lazy"></div>
                         <div>
-                            <span class="inline-block bg-blue-100 text-blue-700 text-sm font-bold px-4 py-1.5 rounded-full tracking-wide uppercase">
-                                MWF Morning
-                            </span>
-                        </div>
-                        <h3 class="text-3xl font-bold text-blue-900 tracking-tight">Pre-K Prep</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">1 year prior to kindergarten.<br>Must be 4 by first day of school.</p>
-                        <div class="flex items-center gap-2.5 text-slate-700 text-sm font-medium pt-2">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>9:00 AM - 11:30 AM</span>
+                            <h3>Miss Rebecca</h3>
+                            <p class="role">Owner / Head Teacher</p>
+                            <p>Teaching preschool in Provo since 2010. Holds a degree in Secondary Education from BYU and served on the Provo City School District Board of Education for 8 years (2017–2024).</p>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-slate-100">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-3xl font-black text-slate-900">$180</span>
-                            <span class="text-slate-500 text-sm font-medium">/ month</span>
-                        </div>
-                        <a href="#contact" class="text-blue-600 font-bold text-base hover:text-blue-700 hover:underline transition">Enroll</a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-8 border-2 border-sky-100 flex flex-col justify-between shadow-xs hover:shadow-lg transition duration-300">
-                    <div class="space-y-5">
+                    <div class="teacher stitched">
+                        <div class="teacher-photo" style="background:var(--sky)"><img src="images/Preschool-in-Provo-Cami.jpg" alt="Miss Cami, teacher" loading="lazy"></div>
                         <div>
-                            <span class="inline-block bg-sky-100 text-sky-700 text-sm font-bold px-4 py-1.5 rounded-full tracking-wide uppercase">
-                                MWF Afternoon
-                            </span>
+                            <h3>Miss Cami</h3>
+                            <p class="role">Teacher</p>
+                            <p>Teaching at Patchwork since 2011. Certified CNA with a background in youth medical fields, fitness and early childhood nutrition.</p>
                         </div>
-                        <h3 class="text-3xl font-bold text-blue-900 tracking-tight">Pre-K Prep</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">1 year prior to kindergarten.<br>Must be 4 by first day of school.</p>
-                        <div class="flex items-center gap-2.5 text-slate-700 text-sm font-medium pt-2">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>12:30 PM - 3:00 PM</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-slate-100">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-3xl font-black text-slate-900">$180</span>
-                            <span class="text-slate-500 text-sm font-medium">/ month</span>
-                        </div>
-                        <a href="#contact" class="text-blue-600 font-bold text-base hover:text-blue-700 hover:underline transition">Enroll</a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-8 border-2 border-emerald-100 flex flex-col justify-between shadow-xs hover:shadow-lg transition duration-300">
-                    <div class="space-y-5">
-                        <div>
-                            <span class="inline-block bg-emerald-100 text-emerald-700 text-sm font-bold px-4 py-1.5 rounded-full tracking-wide uppercase">
-                                TTH Morning
-                            </span>
-                        </div>
-                        <h3 class="text-3xl font-bold text-emerald-900 tracking-tight">Early Explorers</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">2 years prior to kindergarten.<br>Must be 3 by first day.</p>
-                        <div class="flex items-center gap-2.5 text-slate-700 text-sm font-medium pt-2">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>9:00 AM - 11:30 AM</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-slate-100">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-3xl font-black text-slate-900">$150</span>
-                            <span class="text-slate-500 text-sm font-medium">/ month</span>
-                        </div>
-                        <a href="#contact" class="text-blue-600 font-bold text-base hover:text-blue-700 hover:underline transition">Enroll</a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-8 border-2 border-amber-100 flex flex-col justify-between shadow-xs hover:shadow-lg transition duration-300">
-                    <div class="space-y-5">
-                        <div>
-                            <span class="inline-block bg-amber-100 text-amber-700 text-sm font-bold px-4 py-1.5 rounded-full tracking-wide uppercase">
-                                TTH Afternoon
-                            </span>
-                        </div>
-                        <h3 class="text-3xl font-bold text-amber-900 tracking-tight">Pre-K Prep</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">1 year prior to kindergarten.<br>Must be 4 by first day of school.</p>
-                        <div class="flex items-center gap-2.5 text-slate-700 text-sm font-medium pt-2">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>12:30 PM - 3:00 PM</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-slate-100">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-3xl font-black text-slate-900">$140</span>
-                            <span class="text-slate-500 text-sm font-medium">/ month</span>
-                        </div>
-                        <a href="#contact" class="text-blue-600 font-bold text-base hover:text-blue-700 hover:underline transition">Enroll</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="camps" data-camp class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-6 space-y-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="grid grid-cols-1 justify-items-center text-center lg:text-left lg:justify-items-start lg:col-span-8 space-y-6 w-full">
-                    
-                    <div class="space-y-2">
-                        <h2 class="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-blue-900 tracking-tight leading-tight">
-                            Summer Day Camps: Adventure Awaits!
-                        </h2>
-                    </div>
-                    
-                    <div class="inline-flex flex-col sm:flex-row gap-4 items-center bg-blue-50 border border-blue-100 rounded-3xl p-4 w-full sm:w-auto shadow-xs">
-                        <div class="text-blue-950 font-bold text-sm sm:text-base tracking-wide shrink-0">Pricing:</div>
-                        <div class="flex flex-col min-[380px]:flex-row items-center gap-2 sm:gap-3 text-xs sm:text-base">
-                            <span class="bg-blue-600 text-white font-extrabold text-xl sm:text-2xl px-4 py-2 rounded-2xl shadow-xs shrink-0 flex items-center gap-1.5">
-                                $35 <span class="font-normal text-[13px] opacity-90">/ camp</span>
-                            </span>
-                            <span class="text-slate-400 font-bold text-[10px] sm:text-xs uppercase tracking-wider">or</span>
-                            <span class="bg-emerald-600 text-white font-extrabold text-xl sm:text-2xl px-4 py-2 rounded-2xl shadow-xs shrink-0 flex items-center gap-1.5">
-                                $30 <span class="font-normal text-[13px] opacity-90">/ camp (3+ days)</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <p class="text-slate-600 text-base leading-relaxed max-w-3xl">
-                        Keep the learning, playing, and socializing alive all summer! Designed for kids **ages 3–7**, our seasonal camps balance curiosity with active learning. Choose between **Morning (9:00 AM - 12:00 PM)** or **Afternoon (1:00 PM - 4:00 PM)** windows for any session theme.
-                    </p>
-
-                    <div class="w-full flex justify-center lg:justify-start pt-1">
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0" target="_blank" class="inline-block bg-blue-600 text-white font-bold text-base px-8 py-3.5 rounded-full hover:bg-blue-700 transition shadow-md hover:shadow-lg">
-                            Sign Up Here
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hidden lg:block lg:col-span-4 relative mt-6 lg:mt-0 max-w-sm mx-auto lg:max-w-none w-full">
-                    <div class="absolute -inset-4 bg-blue-100 rounded-tl-[220px] rounded-bl-[220px] rounded-r-3xl -rotate-1 scale-98 opacity-60"></div>
-                    <div class="relative bg-slate-100 rounded-tl-[200px] rounded-bl-[200px] rounded-r-3xl overflow-hidden shadow-lg border border-slate-200 h-[340px]">
-                        <img src="images/Orem Utah Preschool.JPG" alt="Children participating in hands-on summer camp activities at Provo Preschool" class="w-full h-full object-cover">
                     </div>
                 </div>
             </div>
+        </section>
 
-            <hr class="border-slate-100 my-2" />
-
-            <div class="space-y-8">
-                <div class="text-center md:text-left max-w-2xl">
-                    <h3 class="text-2xl font-bold text-blue-900">Select From Our 8 Day Camp Options:</h3>
-                    <p class="text-slate-500 text-sm mt-1">Click the "Sign Up Here" button above to reserve slots for specific dates inside our secure parent registration portal.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 2nd</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-50/80 rounded-full flex items-center justify-center p-3 shadow-inner border border-blue-100/70 hover:scale-105 transition duration-300 block">
-                            <img src="images/Provo-Preschool-Safari.png" alt="Backyard Safari Icon" class="w-full h-full object-contain filter drop-shadow-xs">
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Backyard Safari</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 4th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-100 rounded-full flex items-center justify-center text-5xl shadow-inner border border-blue-200 hover:scale-105 transition duration-300 block select-none">
-                            🎨
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Messy Art Madness</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 9th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-100 rounded-full flex items-center justify-center text-5xl shadow-inner border border-blue-200 hover:scale-105 transition duration-300 block select-none">
-                            ⛺
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Camping Adventure</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 11th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-50/80 rounded-full flex items-center justify-center p-3 shadow-inner border border-blue-100/70 hover:scale-105 transition duration-300 block">
-                            <img src="images/Provo-Preschool-Superhero.png" alt="Superhero Training Icon" class="w-full h-full object-contain filter drop-shadow-xs">
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Superhero Training</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 16th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-100 rounded-full flex items-center justify-center text-5xl shadow-inner border border-blue-200 hover:scale-105 transition duration-300 block select-none">
-                            🧪
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Summer Science Splash</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 18th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-50/80 rounded-full flex items-center justify-center p-3 shadow-inner border border-blue-100/70 hover:scale-105 transition duration-300 block">
-                            <img src="images/Provo-Preschool-Music.png" alt="Music Makers Party Icon" class="w-full h-full object-contain filter drop-shadow-xs">
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Music Makers Party</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 23rd</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-100 rounded-full flex items-center justify-center text-5xl shadow-inner border border-blue-200 hover:scale-105 transition duration-300 block select-none">
-                            📦
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Anything But a Box</h4>
-                    </div>
-
-                    <div class="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center shadow-xs hover:shadow-md transition duration-300">
-                        <span class="bg-blue-100 text-blue-900 text-base font-extrabold tracking-wide px-4 py-1 rounded-full uppercase">June 25th</span>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" class="w-24 h-24 my-6 bg-blue-100 rounded-full flex items-center justify-center text-5xl shadow-inner border border-blue-200 hover:scale-105 transition duration-300 block select-none">
-                            🔦
-                        </a>
-                        <h4 class="text-xl font-bold text-blue-900 min-h-[3.5rem] flex items-center">Shadow & Light Lab</h4>
+        <!-- Parent Library: when a guide is published, wrap its title in <a href="..."> and remove its "Coming soon" tag. -->
+        <section id="library" class="section tan">
+            <div class="wrap">
+                <div class="library-head">
+                    <div>
+                        <span class="eyebrow">The Parent Library</span>
+                        <h2 class="section-title">Guides for curious parents</h2>
                     </div>
                 </div>
-
-                <div class="mt-4 max-w-3xl mx-auto bg-slate-50 rounded-2xl p-5 text-center border border-slate-200 text-sm text-blue-950">
-                    💡 <strong>Camp Schedule Details:</strong> Drop-off classes run individually across the dates listed above. Snacks and materials are fully bundled with your registration.
+                <div class="library">
+                    <div class="feature stitched">
+                        <div class="feature-img"><img src="images/Learn%20to%20read%20provo%20preschool.JPG" alt="Preschooler smiling under a colorful parachute" loading="lazy"></div>
+                        <div class="feature-body">
+                            <span class="eyebrow">Start here · Choosing a preschool</span>
+                            <h3>How to Choose the Right Preschool in Provo, Utah: A Parent's Guide <span class="soon">Coming soon</span></h3>
+                            <p>What to look for, what to ask on a tour, and how preschool, pre-K and daycare differ.</p>
+                        </div>
+                    </div>
+                    <ol class="post-list">
+                        <li><span class="post-num">02</span><span class="post-title">What Age Should My Child Start Preschool? A Guide for Parents of 3- and 4-Year-Olds <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">03</span><span class="post-title">How Much Does Preschool Cost in Provo and Utah County? <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">04</span><span class="post-title">How Preschool Prepares Your Child for Kindergarten in Utah <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">05</span><span class="post-title">What Do Children Learn in Preschool? Balancing Academics, Play and Hands-On Learning <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">06</span><span class="post-title">How to Prepare Your Child for Preschool: A Parent's Step-by-Step Guide <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">07</span><span class="post-title">How Preschool Helps Children Develop Social Skills, Confidence and Independence <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">08</span><span class="post-title">Preschool Safety, Health and Nutrition: What Every Parent Should Ask <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">09</span><span class="post-title">Building a Strong Parent-Teacher Partnership During the Preschool Years <span class="soon">Soon</span></span></li>
+                        <li><span class="post-num">10</span><span class="post-title">Summer Activities and Preschool Summer Camps for Kids in Provo, Utah <span class="soon">Soon</span></span></li>
+                    </ol>
                 </div>
             </div>
-        </div>
-    </section>
-               
-    <section id="staff" class="pt-4 pb-16 max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
-            <h2 class="text-4xl sm:text-5xl lg:text-5xl font-bold text-blue-900">Meet Our Teachers</h2>
-            <p class="text-slate-700 text-base">Experienced, certified local leaders committed to your child's developmental safety and happiness.</p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-8 items-center transform transition hover:shadow-lg">
-                <img src="images/Preschool-in-Provo-Rebecca.jpg" alt="Miss Rebecca" class="w-36 h-36 rounded-full shrink-0 border-4 border-blue-400 object-cover shadow-md">
-                <div class="text-center sm:text-left">
-                    <h3 class="text-2xl font-bold text-blue-900">Miss Rebecca</h3>
-                    <p class="text-sky-600 font-semibold text-base mb-4">Owner / Head Teacher</p>
-                    <p class="text-slate-700 text-sm leading-relaxed">Teaching preschool in Provo since 2010. Holds a degree in Secondary Education from BYU and served proudly on the Provo City School District Board of Education for 8 years (2017 - 2024).</p>
+        </section>
+
+        <!-- FAQ (answers match the FAQ structured data in the <head>) -->
+        <section id="faq" class="section">
+            <div class="wrap faq">
+                <h2 class="section-title center">Frequently asked questions</h2>
+                <div class="faq-list">
+                    <details class="stitched" open>
+                        <summary>What are the age requirements for enrollment?</summary>
+                        <p>Our school-year preschool classes are for children ages 3 to 5.<span data-camp> Summer Day Camps welcome children ages 3 to 7.</span> All children must be fully potty-trained before their first day.</p>
+                    </details>
+                    <details class="stitched">
+                        <summary>What is your student-to-teacher ratio?</summary>
+                        <p>We keep small groups, with a ratio well below local guidelines, so every child receives individualized attention during lessons and group activities.</p>
+                    </details>
+                    <details class="stitched">
+                        <summary>How do snack schedules and materials work?</summary>
+                        <p>Everything is covered. Learning materials, seasonal crafting supplies and healthy daily snacks are included in tuition. No supply lists.</p>
+                    </details>
+                    <details class="stitched">
+                        <summary>Can we schedule a classroom tour?</summary>
+                        <p>Absolutely! Call or text <a href="tel:8018367904">(801) 836-7904</a> and we'll find a convenient morning or afternoon to introduce you to our teachers and show you the classroom.</p>
+                    </details>
                 </div>
             </div>
-            <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-8 items-center transform transition hover:shadow-lg">
-                <img src="images/Preschool-in-Provo-Cami.jpg" alt="Miss Cami" class="w-36 h-36 rounded-full shrink-0 border-4 border-sky-400 object-cover shadow-md">
-                <div class="text-center sm:text-left">
-                    <h3 class="text-2xl font-bold text-blue-900">Miss Cami</h3>
-                    <p class="text-sky-600 font-semibold text-base mb-4">Teacher</p>
-                    <p class="text-slate-700 text-sm leading-relaxed">Teaching at Patchwork since 2011. Certified CNA with an expansive background in youth medical fields, fitness, and early childhood nutrition development.</p>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="wrap">
+            <div class="footer-main">
+                <div class="footer-cta">
+                    <h2>Start your child's adventure today</h2>
+                    <p>Spaces are limited to ensure personal focus for every student. Reach out to enroll or arrange a tour.</p>
+                    <a href="tel:8018367904" class="footer-phone">(801) 836-7904</a>
+                    <a href="mailto:rebecca@patchworkpreschool.com">rebecca@patchworkpreschool.com</a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-24 bg-slate-900 text-white relative overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.15),transparent_50%)]"></div>
-        <style>
-            [x-cloak] { display: none !important; }
-        </style>
-
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start" x-data="{ active: null }">
-                
-                <div id="faq" class="lg:col-span-7 space-y-8">
-                    <div class="space-y-3">
-                        <span class="text-blue-400 font-bold text-xs tracking-widest uppercase">Common Questions</span>
-                        <h2 class="text-3xl font-extrabold tracking-tight">Frequently Asked Questions</h2>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="bg-slate-800/40 rounded-2xl border border-slate-700/50 overflow-hidden">
-                            <button @click="active = active === 1 ? null : 1" class="w-full px-6 py-5 text-left font-bold text-slate-100 flex justify-between items-center gap-4 hover:bg-slate-800/70 transition cursor-pointer select-none">
-                                <span class="text-sm sm:text-base">What are the age requirements for enrollment?</span>
-                                <svg class="w-5 h-5 text-blue-400 transition-transform duration-300 ease-in-out shrink-0" :class="active === 1 ? 'rotate-180' : 'rotate-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                            <div x-show="active === 1" x-collapse x-cloak>
-                                <div class="px-6 pb-5 text-slate-400 text-xs sm:text-sm border-t border-slate-700/40 pt-3 leading-relaxed">
-                                    Our traditional school-year preschool tracks are tailored for children ages 3 to 5.<span data-camp> For our Summer Day Camp programs, we welcome children ages 3 up to 7 years old.</span> All children must be fully potty-trained before their first day of attendance.
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-800/40 rounded-2xl border border-slate-700/50 overflow-hidden">
-                            <button @click="active = active === 2 ? null : 2" class="w-full px-6 py-5 text-left font-bold text-slate-100 flex justify-between items-center gap-4 hover:bg-slate-800/70 transition cursor-pointer select-none">
-                                <span class="text-sm sm:text-base">What is your student-to-teacher ratio?</span>
-                                <svg class="w-5 h-5 text-blue-400 transition-transform duration-300 ease-in-out shrink-0" :class="active === 2 ? 'rotate-180' : 'rotate-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                            <div x-show="active === 2" x-collapse x-cloak>
-                                <div class="px-6 pb-5 text-slate-400 text-xs sm:text-sm border-t border-slate-700/40 pt-3 leading-relaxed">
-                                    We maintain strict small group dynamics to assure premium safety and focused prep support. Our classroom features a ratio well below local guidelines, ensuring your child receives individualized attention during lesson windows and group activities.
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-800/40 rounded-2xl border border-slate-700/50 overflow-hidden">
-                            <button @click="active = active === 3 ? null : 3" class="w-full px-6 py-5 text-left font-bold text-slate-100 flex justify-between items-center gap-4 hover:bg-slate-800/70 transition cursor-pointer select-none">
-                                <span class="text-sm sm:text-base">How do snack schedules and materials work?</span>
-                                <svg class="w-5 h-5 text-blue-400 transition-transform duration-300 ease-in-out shrink-0" :class="active === 3 ? 'rotate-180' : 'rotate-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                            <div x-show="active === 3" x-collapse x-cloak>
-                                <div class="px-6 pb-5 text-slate-400 text-xs sm:text-sm border-t border-slate-700/40 pt-3 leading-relaxed">
-                                    Everything your child needs is completely covered. Premium learning materials, seasonal crafting supplies, and healthy daily snacks are bundled directly into your base curriculum registration fees—no hidden supply list runarounds required.
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-800/40 rounded-2xl border border-slate-700/50 overflow-hidden">
-                            <button @click="active = active === 4 ? null : 4" class="w-full px-6 py-5 text-left font-bold text-slate-100 flex justify-between items-center gap-4 hover:bg-slate-800/70 transition cursor-pointer select-none">
-                                <span class="text-sm sm:text-base">Can we schedule a physical classroom tour?</span>
-                                <svg class="w-5 h-5 text-blue-400 transition-transform duration-300 ease-in-out shrink-0" :class="active === 4 ? 'rotate-180' : 'rotate-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                            <div x-show="active === 4" x-collapse x-cloak>
-                                <div class="px-6 pb-5 text-slate-400 text-xs sm:text-sm border-t border-slate-700/40 pt-3 leading-relaxed">
-                                    Absolutely! We love hosting family walk-throughs. Reach out via our call or text line below, and we will find a convenient morning or afternoon window to introduce you to our instructors and show you our layout.
-                                </div>
-                            </div>
-                        </div>
+                <div class="footer-visit">
+                    <strong>Visit</strong>
+                    <a href="https://maps.google.com/?q=1084+West+990+North+Provo+UT+84604" target="_blank" rel="noopener">1084 West 990 North<br>Provo, UT 84604</a>
+                    <span class="muted">Monday–Friday · 9:00 AM – 3:00 PM</span>
+                    <span class="muted">Serving Provo, Orem and Utah County</span>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/pwpreschool" target="_blank" rel="noopener">Facebook</a>
+                        <a href="https://www.instagram.com/patchworkpreschool/" target="_blank" rel="noopener">Instagram</a>
                     </div>
                 </div>
-
-                <div class="lg:col-span-5 space-y-8">
-                    <div class="space-y-3">
-                        <span class="text-blue-400 font-bold text-xs tracking-widest uppercase">Get In Touch</span>
-                        <h2 class="text-3xl font-extrabold tracking-tight">Start Your Child's Adventure Today</h2>
-                        <p class="text-slate-400 text-sm leading-relaxed">Spaces are strictly limited to ensure personal focus for every student. Reach out today to secure enrollment or to arrange a tour!</p>
-                    </div>
-
-                    <div class="flex flex-col gap-4">
-                        <div class="flex items-center gap-4 bg-slate-800/50 border border-slate-700/40 p-4 rounded-2xl">
-                            <div class="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400 shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a10.582 10.582 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-xs text-slate-400 font-medium">Call or Text</div>
-                                <a href="tel:8018367904" class="text-sm font-bold hover:text-blue-400 transition block truncate">(801) 836-7904</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4 bg-slate-800/50 border border-slate-700/40 p-4 rounded-2xl">
-                            <div class="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400 shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-xs text-slate-400 font-medium">Email Us</div>
-                                <a href="mailto:rebecca@patchworkpreschool.com" class="text-sm font-bold hover:text-blue-400 transition block truncate" title="rebecca@patchworkpreschool.com">rebecca@patchworkpreschool.com</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between bg-slate-800/50 border border-slate-700/40 p-4 rounded-2xl">
-                            <div class="flex items-center gap-4">
-                                <div class="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400 shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5l-1.1 1.1"></path></svg>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-400 font-medium">Social Media</div>
-                                    <div class="text-sm font-bold text-slate-200">Follow Our Updates</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4 pr-2">
-                                <a href="https://www.facebook.com/pwpreschool" target="_blank" class="hover:scale-110 transition duration-200" title="Visit Facebook Page">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                    </svg>
-                                </a>
-                                <a href="https://www.instagram.com/patchworkpreschool/" target="_blank" class="hover:scale-110 transition duration-200" title="Visit Instagram Profile">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24">
-                                        <defs>
-                                            <linearGradient id="ig-neon-line" x1="0%" y1="100%" x2="100%" y2="0%">
-                                                <stop offset="0%" stop-color="#feda75" />
-                                                <stop offset="25%" stop-color="#fa7e1e" />
-                                                <stop offset="50%" stop-color="#d62976" />
-                                                <stop offset="75%" stop-color="#962fbf" />
-                                                <stop offset="100%" stop-color="#4f5bd5" />
-                                            </linearGradient>
-                                        </defs>
-                                        <g fill="none" stroke="url(#ig-neon-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                        </g>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="mt-20 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <div>© 2026 Patchwork Preschool. All rights reserved.</div>
-                <div class="flex gap-4">
-                    <a href="https://www.facebook.com/pwpreschool" target="_blank" class="hover:text-slate-400 transition">Facebook</a>
-                    <a href="https://www.instagram.com/patchworkpreschool/" target="_blank" class="hover:text-slate-400 transition">Instagram</a>
-                    <a href="#about" class="hover:text-slate-400 transition">Our Mission</a>
-                    <a href="#classes" class="hover:text-slate-400 transition">Class Pricing</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-black text-slate-400 pt-20 pb-10 border-t-4 border-blue-600">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 pb-16 border-b border-slate-800">
-            <div class="md:col-span-1">
-                 <a href="#" class="flex items-center gap-2 mb-5">
-                    <span class="text-3xl font-bold bg-gradient-to-r from-blue-600 via-sky-500 to-amber-500 bg-clip-text text-transparent">Patchwork Preschool</span>
+                <a class="footer-map" href="https://maps.google.com/?q=1084+West+990+North+Provo+UT+84604" target="_blank" rel="noopener" aria-label="Open Patchwork Preschool in Google Maps">
+                    <img src="images/patchwork-preschool-provo-map.png" alt="Map showing Patchwork Preschool in north Provo" loading="lazy">
                 </a>
-                <p class="text-sm text-slate-400 mb-6 leading-relaxed">Traditional preschool structures & hands-on kindergarten prep for families in Provo, Orem, and Utah County.</p>
             </div>
-            <div>
-                <h4 class="text-white text-lg font-bold mb-5">Quick Links</h4>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="#about" class="hover:text-white transition">Our Mission</a></li>
-                    <li><a href="#classes" class="hover:text-white transition">Class Schedules & Pricing</a></li>
-                    <li data-camp><a href="#camps" class="hover:text-white transition">Summer Camps</a></li>
-                    <li><a href="#staff" class="hover:text-white transition">Meet Our Staff</a></li>
-                </ul>
+            <div class="footer-bottom">
+                <span>© 2026 Patchwork Preschool. All rights reserved.</span>
+                <nav aria-label="Footer">
+                    <a href="#about">Our Mission</a>
+                    <a href="#classes">Class Pricing</a>
+                    <a href="#camps" data-camp>Summer Camps</a>
+                    <a href="#staff">Our Teachers</a>
+                </nav>
             </div>
-            <div>
-                <h4 class="text-white text-lg font-bold mb-5">Contact Us</h4>
-                <div class="space-y-3 text-sm">
-                    <a href="https://maps.google.com/?q=1084+West+990+North+Provo+UT+84604" target="_blank" class="block hover:text-white transition group">
-                        <span class="block text-slate-400 group-hover:text-blue-400 transition">📍 1084 West 990 North,<br>Provo, UT 84604</span>
-                    </a>
-                    <p class="block pt-1">📞 Call / Text: (801) 836-7904</p>
-                    <a href="mailto:rebecca@patchworkpreschool.com" class="block hover:text-white transition truncate">✉️ rebecca@patchworkpreschool.com</a>
-                </div>
-            </div>
-            <div>
-                <h4 class="text-white text-lg font-bold mb-5">Interactive Map</h4>
-                 <a href="https://maps.google.com/?q=1084+West+990+North+Provo+UT+84604" target="_blank">
-                    <img src="images/patchwork-preschool-provo-map.png" alt="Map to Patchwork Preschool" class="rounded-xl border-2 border-slate-800 shadow-lg hover:border-sky-500 transition w-full max-w-[280px] md:max-w-none mx-auto">
-                 </a>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-6 pt-8 text-center text-xs text-slate-600 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p>© 2026 Patchwork Preschool. All rights reserved.</p>
         </div>
     </footer>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
     <script>
-        // Hero Carousel Logic
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.carousel-item');
-        const dots = document.querySelectorAll('.banner-dot');
-        function showSlide(n) {
-            if (!slides.length) return;
-            slides[currentSlide].classList.remove('opacity-100');
-            slides[currentSlide].classList.add('opacity-0');
-            dots[currentSlide].classList.remove('active');
-            currentSlide = (n + slides.length) % slides.length;
-            slides[currentSlide].classList.remove('opacity-0');
-            slides[currentSlide].classList.add('opacity-100');
-            dots[currentSlide].classList.add('active');
+    (function () {
+        // ----- Mobile menu -----
+        var menuBtn = document.querySelector('.menu-btn');
+        var mobileNav = document.getElementById('mobile-nav');
+        var menuPath = document.querySelector('.menu-icon');
+        function setMenu(open) {
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            menuPath.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+            mobileNav.hidden = !open;
         }
-        if (slides.length) setInterval(() => showSlide(currentSlide + 1), 6000);
-        window.showSlide = showSlide;
+        menuBtn.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+        mobileNav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mobileNav.hidden) { setMenu(false); menuBtn.focus(); } });
+        window.addEventListener('resize', function () { if (window.innerWidth > 1180 && !mobileNav.hidden) setMenu(false); });
 
-        // Desktop Showcase Script Layout & Shape-shifting Logic
-        const tabs = document.querySelectorAll('.showcase-tab-btn');
-        const infoPanels = document.querySelectorAll('.showcase-info-panel');
-        const panelImages = document.querySelectorAll('.showcase-panel-img');
-        const imageFrame = document.getElementById('showcase-image-frame');
-        const markers = [
-            document.getElementById('scroll-marker-1'),
-            document.getElementById('scroll-marker-2'),
-            document.getElementById('scroll-marker-3'),
-            document.getElementById('scroll-marker-4')
-        ];
+        // ----- Hero slideshow -----
+        var slides = document.querySelectorAll('.slide');
+        var dots = document.querySelectorAll('.dot');
+        var pauseBtn = document.querySelector('.pause-btn');
+        var current = 0, timer = null, paused = false;
+        var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
-        function updateShowcaseView(stepIndex) {
-            tabs.forEach(tab => {
-                const currentStep = parseInt(tab.getAttribute('data-step'));
-                const indicatorDot = tab.querySelector('span');
-                if (currentStep === stepIndex) {
-                    tab.className = "showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-xs md:text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 bg-blue-600 text-white shadow-sm";
-                    if(indicatorDot) indicatorDot.className = "w-2.5 h-2.5 rounded-full bg-white";
-                } else {
-                    tab.className = "showcase-tab-btn flex-1 flex justify-center items-center gap-2 rounded-full px-6 py-3 text-xs md:text-sm lg:text-base font-semibold whitespace-nowrap transition-all duration-300 text-slate-700 hover:text-blue-600";
-                    if(indicatorDot) indicatorDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400";
-                }
-            });
-
-            infoPanels.forEach((panel, idx) => {
-                if ((idx + 1) === stepIndex) {
-                    panel.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-                    panel.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-                } else {
-                    panel.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-                    panel.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-                }
-            });
-
-            panelImages.forEach((img, idx) => {
-                if ((idx + 1) === stepIndex) {
-                    img.classList.remove('opacity-0', 'z-0');
-                    img.classList.add('opacity-100', 'z-10');
-                } else {
-                    img.classList.remove('opacity-100', 'z-10');
-                    img.classList.add('opacity-0', 'z-0');
-                }
-            });
-
-            // Dynamically flip the geometric leaf boundaries based on step parity indices
-            if (imageFrame) {
-                if (stepIndex % 2 === 0) {
-                    imageFrame.className = "relative w-full h-full overflow-hidden shadow-md border border-slate-100 bg-slate-100 transition-all duration-700 rounded-tr-[6rem] rounded-bl-[6rem] rounded-tl-none rounded-br-none";
-                } else {
-                    imageFrame.className = "relative w-full h-full overflow-hidden shadow-md border border-slate-100 bg-slate-100 transition-all duration-700 rounded-tl-[6rem] rounded-br-[6rem] rounded-tr-none rounded-bl-none";
-                }
-            }
+        function show(n) {
+            slides[current].classList.remove('is-active');
+            dots[current].removeAttribute('aria-current');
+            current = (n + slides.length) % slides.length;
+            slides[current].classList.add('is-active');
+            dots[current].setAttribute('aria-current', 'true');
         }
-
-        window.scrollToStep = function(stepIndex) {
-            const targetMarker = markers[stepIndex - 1];
-            if (targetMarker) {
-                const targetY = targetMarker.getBoundingClientRect().top + window.scrollY;
-                window.scrollTo({ top: targetY, behavior: 'smooth' });
-            }
-        };
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '-50% 0px -50% 0px',
-            threshold: 0
-        };
-
-        markers.forEach((marker, index) => {
-            if (!marker) return;
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        updateShowcaseView(index + 1);
-                    }
-                });
-            }, observerOptions);
-            observer.observe(marker);
+        function stop() { clearInterval(timer); timer = null; }
+        function start() {
+            stop();
+            if (paused || (reduceMotion && reduceMotion.matches) || document.hidden) return;
+            timer = setInterval(function () { show(current + 1); }, 6000);
+        }
+        function updatePauseLabel() {
+            var autoOff = paused || (reduceMotion && reduceMotion.matches);
+            pauseBtn.textContent = autoOff ? 'Play' : 'Pause';
+            pauseBtn.setAttribute('aria-label', autoOff ? 'Play slideshow' : 'Pause slideshow');
+        }
+        dots.forEach(function (dot, i) {
+            dot.addEventListener('click', function () { show(i); start(); });
         });
+        pauseBtn.addEventListener('click', function () {
+            if (reduceMotion && reduceMotion.matches && !paused) {
+                // Motion is reduced by the device: Play advances one photo instead of starting the timer.
+                show(current + 1);
+                return;
+            }
+            paused = !paused; updatePauseLabel(); start();
+        });
+        if (reduceMotion) {
+            var onChange = function () { updatePauseLabel(); start(); };
+            if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onChange);
+            else if (reduceMotion.addListener) reduceMotion.addListener(onChange);
+        }
+        document.addEventListener('visibilitychange', start);
+        updatePauseLabel();
+        start();
+    })();
     </script>
 </body>
 </html>

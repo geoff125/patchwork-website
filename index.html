@@ -90,16 +90,14 @@
         .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,253,247,.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 2px dashed rgba(34,48,60,.22); }
         .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--header-h); }
         .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
-        .brand svg { width: 44px; height: 44px; flex-shrink: 0; }
+        .brand svg { width: 40px; height: 40px; flex-shrink: 0; }
         .brand-text { display: flex; flex-direction: column; line-height: 1; }
-        .brand-name { font-family: var(--serif); font-size: 28px; }
-        .brand-name .brand-word2 { display: none; }
-        .brand-sub { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--green); padding-top: 5px; }
-        .main-nav { display: flex; align-items: center; gap: 20px; font-weight: 500; font-size: 16px; }
+        .brand-name { font-family: var(--serif); font-size: 24px; white-space: nowrap; }
+        .brand-sub { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--green); padding-top: 5px; }
+        .main-nav { display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 15px; }
         .main-nav a { text-decoration: none; white-space: nowrap; }
         .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .header-actions .btn { white-space: nowrap; }
-        @media (max-width: 1260px) { .main-nav { gap: 15px; font-size: 15px; } .brand-sub { letter-spacing: .22em; } }
         .menu-btn { display: none; width: 46px; height: 46px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
         .menu-btn svg { width: 22px; height: 22px; }
         .mobile-nav { display: none; }
@@ -110,8 +108,7 @@
             .menu-btn { display: inline-flex; }
             .brand svg { width: 34px; height: 34px; }
             .brand-name { font-size: 21px; white-space: nowrap; }
-            .brand-name .brand-word2 { display: inline; }
-            .brand-sub { display: none; }
+            .brand-sub { font-size: 9px; letter-spacing: .26em; padding-top: 3px; }
             .header-actions .btn { min-height: 44px; padding: 10px 16px; font-size: 15px; }
             .mobile-nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 2px dashed rgba(34,48,60,.22); box-shadow: 0 16px 30px rgba(34,48,60,.12); padding: 8px 24px 20px; }
             .mobile-nav[hidden] { display: none; }
@@ -379,8 +376,8 @@
                     </g>
                 </svg>
                 <span class="brand-text">
-                    <span class="brand-name">Patchwork<span class="brand-word2"> Preschool</span></span>
-                    <span class="brand-sub">PRESCHOOL · PROVO</span>
+                    <span class="brand-name">Patchwork Preschool</span>
+                    <span class="brand-sub">PROVO, UTAH</span>
                 </span>
             </a>
 

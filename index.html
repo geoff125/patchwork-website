@@ -74,10 +74,13 @@
         .btn-ghost:hover { background: rgba(255,255,255,.26); color: #fff; }
         .link-arrow { font-weight: 600; color: var(--green); }
 
-        /* Camp visibility toggle:
-         * - To hide all camp-related content in July, add "camps-closed" to the <body> class.
-         * - To show camps again in January, remove "camps-closed" from the <body> class. */
-        body.camps-closed [data-camp] { display: none !important; }
+        /* Summer camp switch (set on the <body> tag; see the note just above <body>):
+         * - Camps closed (before the March reveal): add "camps-closed" to the <body> class.
+         *   The camp description and price stay visible; Sign Up and the camp dates/activities are hidden,
+         *   and "Camp dates and activities revealed in March" is shown instead.
+         * - Camps open (after the reveal): remove "camps-closed" from the <body> class. */
+        body.camps-closed [data-camp-details] { display: none !important; }
+        body:not(.camps-closed) [data-camp-soon] { display: none !important; }
 
         /* ---------- Announcement bar ---------- */
         .announce { background: var(--green); color: #fff; text-align: center; font-weight: 600; font-size: 14px; padding: 9px 16px; }
@@ -177,16 +180,23 @@
 
         /* ---------- Pillars ---------- */
         .pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
-        .pillar { background: var(--paper); border-radius: 26px; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
-        .arch { aspect-ratio: 4 / 3; border-radius: 120px 120px 16px 16px; overflow: hidden; background: var(--sky); }
+        /* Each card is a full arch in its own color, with stitching that follows the arch. */
+        .pillar { position: relative; background: var(--sky); border-radius: 50% 50% 28px 28px / 170px 170px 28px 28px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 12px; }
+        .pillar::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--stitch); border-radius: 50% 50% 20px 20px / 161px 161px 20px 20px; pointer-events: none; }
+        .pillar-sky { background: var(--sky); }
+        .pillar-mint { background: var(--mint); }
+        .pillar-butter { background: var(--butter); }
+        .pillar-peach { background: var(--peach); }
+        .arch { position: relative; aspect-ratio: 1 / 1; border-radius: 50% 50% 16px 16px / 152px 152px 16px 16px; overflow: hidden; background: rgba(255,255,255,.5); }
+        .arch img { border-radius: inherit; }
         .arch img { width: 100%; height: 100%; object-fit: cover; }
-        .pillar-body { padding: 0 8px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .pillar-body { position: relative; padding: 0 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
         .pillar-num { font-family: var(--serif); font-size: 30px; line-height: 1; }
         .pillar h3 { font-size: 24px; }
         .pillar p { color: var(--ink-soft); line-height: 1.6; }
         .pillar .link-arrow { margin-top: auto; }
         @media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } .arch { aspect-ratio: 4 / 3; } }
 
         /* ---------- Classes ---------- */
         .programs { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
@@ -222,6 +232,10 @@
         .camp-date { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
         .camp-name { font-family: var(--serif); font-size: 19px; line-height: 1.25; }
         .camp-note { margin-top: 20px; color: #D5DEE5; font-size: 15px; }
+        .camp-soon { margin-top: 32px; background: #2D3D4B; border-radius: 24px; padding: 30px 32px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+        .camp-soon h3 { font-size: clamp(24px, 3vw, 30px); color: #fff; }
+        .camp-soon p { color: #D5DEE5; margin-top: 6px; }
+        .camp-soon-tag { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; padding: 6px 14px; margin-bottom: 10px; }
         @media (max-width: 1000px) { .camp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 520px) { .camp-grid { grid-template-columns: 1fr; } }
 
@@ -337,15 +351,18 @@
 </head>
 <!--
     Camp toggle instructions:
-    - Camps visible: keep the body tag as-is.
-    - Camps hidden: add camps-closed to the body class, like this:
-      <body class="camps-closed">
+    - Camps closed (before the March reveal): <body class="camps-closed">
+      Shows the camp description and price, hides Sign Up and the camp dates/activities,
+      and shows "Camp dates and activities revealed in March".
+    - Camps open (after the reveal): <body>
+      Shows Sign Up and every camp date and activity.
+    Update the camp dates and names below each year before opening camps.
 -->
-<body>
+<body class="camps-closed">
     <a class="skip" href="#main">Skip to content</a>
 
     <div class="announce">
-        Now touring for Fall 2026<span data-camp> and registering for Summer Camps</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
+        Now touring for Fall 2026<span data-camp-details> and registering for Summer Camps</span><span data-camp-soon> · Summer Camp dates revealed in March</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
     </div>
 
     <header class="site-header">
@@ -372,7 +389,7 @@
             <nav class="main-nav" aria-label="Main">
                 <a href="#about">Our Mission</a>
                 <a href="#classes">Classes</a>
-                <a href="#camps" data-camp>Summer Camps</a>
+                <a href="#camps">Summer Camps</a>
                 <a href="#staff">Teachers</a>
                 <a href="#library">Parent Library</a>
                 <a href="#faq">FAQ</a>
@@ -389,7 +406,7 @@
         <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
             <a href="#about">Our Mission</a>
             <a href="#classes">Classes &amp; Pricing</a>
-            <a href="#camps" data-camp>Summer Camps</a>
+            <a href="#camps">Summer Camps</a>
             <a href="#staff">Meet Our Teachers</a>
             <a href="#library">Parent Library</a>
             <a href="#faq">FAQ</a>
@@ -416,10 +433,10 @@
                     <div class="hero-copy">
                         <p class="hero-pill">A TRADITIONAL, HANDS-ON PRESCHOOL SINCE 2010</p>
                         <h1>Where every child is a <span class="squiggle">masterpiece.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C60 2 110 18 160 9s100-6 136 2" fill="none" stroke="#F6C453" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-                        <p class="hero-sub">Patchwork Preschool<span data-camp> &amp; Summer Camps</span> · Provo, Utah</p>
+                        <p class="hero-sub">Patchwork Preschool<span> &amp; Summer Camps</span> · Provo, Utah</p>
                         <div class="hero-ctas">
                             <a href="tel:8018367904" class="btn btn-green">Call/Text to Enroll Now</a>
-                            <a href="#camps" data-camp class="btn btn-ghost">Explore Summer Camps</a>
+                            <a href="#camps" class="btn btn-ghost">Explore Summer Camps</a>
                         </div>
                     </div>
 
@@ -450,7 +467,7 @@
             <div class="wrap">
                 <h2 class="section-title center">Building a foundation of learning through…</h2>
                 <div class="pillars">
-                    <article class="pillar stitched">
+                    <article class="pillar pillar-sky">
                         <div class="arch"><img src="images/Love%20learning%20at%20Patchwork%20preschool.JPG" alt="Child showing a dinosaur card during a lesson" loading="lazy"></div>
                         <div class="pillar-body">
                             <span class="pillar-num" style="color:#B8541A">01</span>
@@ -459,8 +476,8 @@
                             <a href="#contact" class="link-arrow">Learn about specialized attention →</a>
                         </div>
                     </article>
-                    <article class="pillar stitched">
-                        <div class="arch" style="background:var(--mint)"><img src="images/Best%20Preschools%20in%20Provo.JPG" alt="Preschooler trying on a firefighter helmet with classmates" loading="lazy"></div>
+                    <article class="pillar pillar-mint">
+                        <div class="arch"><img src="images/Best%20Preschools%20in%20Provo.JPG" alt="Preschooler trying on a firefighter helmet with classmates" loading="lazy"></div>
                         <div class="pillar-body">
                             <span class="pillar-num" style="color:var(--green)">02</span>
                             <h3>Teaching Core Subjects</h3>
@@ -468,17 +485,17 @@
                             <a href="#classes" class="link-arrow">View Pre-K schedules →</a>
                         </div>
                     </article>
-                    <article class="pillar stitched">
-                        <div class="arch" style="background:var(--butter)"><img src="images/Top%20preschool%20in%20utah%20valley.JPG" alt="Two children examining a shell with a magnifying glass" loading="lazy"></div>
+                    <article class="pillar pillar-butter">
+                        <div class="arch"><img src="images/Top%20preschool%20in%20utah%20valley.JPG" alt="Two children examining a shell with a magnifying glass" loading="lazy"></div>
                         <div class="pillar-body">
                             <span class="pillar-num" style="color:#2B5C7A">03</span>
                             <h3>Hands-On Learning</h3>
                             <p>We believe in traditional "learning by doing": tactile sensory experiences, cooperative play and custom discovery projects that keep active preschoolers engaged.</p>
-                            <a href="#camps" data-camp class="link-arrow">Explore summer programming →</a>
+                            <a href="#camps" class="link-arrow">Explore summer programming →</a>
                         </div>
                     </article>
-                    <article class="pillar stitched">
-                        <div class="arch" style="background:var(--peach)"><img src="images/Utah%20Provo%20Preschool.JPG" alt="Smiling preschooler in a classroom" loading="lazy" style="object-position:top"></div>
+                    <article class="pillar pillar-peach">
+                        <div class="arch"><img src="images/Utah%20Provo%20Preschool.JPG" alt="Smiling preschooler in a classroom" loading="lazy" style="object-position:top"></div>
                         <div class="pillar-body">
                             <span class="pillar-num" style="color:#8A3F12">04</span>
                             <h3>Safety &amp; Wellness</h3>
@@ -525,7 +542,7 @@
         </section>
 
         <!-- Summer Camps -->
-        <section id="camps" data-camp class="section camps">
+        <section id="camps" class="section camps">
             <div class="wrap">
                 <div class="camps-head">
                     <div class="camps-intro">
@@ -535,11 +552,20 @@
                     </div>
                     <div class="camps-price">
                         <div class="big">$35 <small>per camp · $30 each for 3+ days</small></div>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0" target="_blank" rel="noopener" class="btn btn-gold">Sign Up Here</a>
+                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0" target="_blank" rel="noopener" class="btn btn-gold" data-camp-details>Sign Up Here</a>
                     </div>
                 </div>
 
-                <div class="camp-grid">
+                <div class="camp-soon stitched-light" data-camp-soon>
+                    <div>
+                        <span class="camp-soon-tag">Coming in March</span>
+                        <h3>Camp dates and activities revealed in March</h3>
+                        <p>This summer's themes, dates and sign-up open in March. Call or text (801) 836-7904 with any questions.</p>
+                    </div>
+                    <a href="tel:8018367904" class="btn btn-gold">Call or Text Us</a>
+                </div>
+
+                <div class="camp-grid" data-camp-details>
                     <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
                         <span class="camp-icon"><img src="images/Provo-Preschool-Safari.png" alt="" loading="lazy"></span>
                         <span><span class="camp-date" style="color:#F6C453">June 2</span><span class="camp-name">Backyard Safari</span></span>
@@ -573,7 +599,7 @@
                         <span><span class="camp-date" style="color:#F3A26B">June 25</span><span class="camp-name">Shadow &amp; Light Lab</span></span>
                     </a>
                 </div>
-                <p class="camp-note">Drop-off camps run individually on the dates above. Tap a camp or "Sign Up Here" to reserve dates in our secure parent registration portal.</p>
+                <p class="camp-note" data-camp-details>Drop-off camps run individually on the dates above. Tap a camp or "Sign Up Here" to reserve dates in our secure parent registration portal.</p>
             </div>
         </section>
 
@@ -645,7 +671,7 @@
                 <div class="faq-list">
                     <details class="stitched" open>
                         <summary>What are the age requirements for enrollment?</summary>
-                        <p>Our school-year preschool classes are for children ages 3 to 5.<span data-camp> Summer Day Camps welcome children ages 3 to 7.</span> All children must be fully potty-trained before their first day.</p>
+                        <p>Our school-year preschool classes are for children ages 3 to 5.<span> Summer Day Camps welcome children ages 3 to 7.</span> All children must be fully potty-trained before their first day.</p>
                     </details>
                     <details class="stitched">
                         <summary>What is your student-to-teacher ratio?</summary>
@@ -692,7 +718,7 @@
                 <nav aria-label="Footer">
                     <a href="#about">Our Mission</a>
                     <a href="#classes">Class Pricing</a>
-                    <a href="#camps" data-camp>Summer Camps</a>
+                    <a href="#camps">Summer Camps</a>
                     <a href="#staff">Our Teachers</a>
                 </nav>
             </div>

@@ -74,13 +74,13 @@
         .btn-ghost:hover { background: rgba(255,255,255,.26); color: #fff; }
         .link-arrow { font-weight: 600; color: var(--green); }
 
-        /* Summer camp switches (set on the <body> tag; see the note just above <body>):
-         * camp-dates-hidden : shows the camp description and price, hides sign-up and the dates/activities,
-         *                     and shows "Camp dates and activities revealed in March".
-         * camps-closed      : hides every mention of summer camps (optional). */
-        body.camp-dates-hidden [data-camp-details] { display: none !important; }
-        body:not(.camp-dates-hidden) [data-camp-soon] { display: none !important; }
-        body.camps-closed [data-camp] { display: none !important; }
+        /* Summer camp switch (set on the <body> tag; see the note just above <body>):
+         * - Camps closed (before the March reveal): add "camps-closed" to the <body> class.
+         *   The camp description and price stay visible; Sign Up and the camp dates/activities are hidden,
+         *   and "Camp dates and activities revealed in March" is shown instead.
+         * - Camps open (after the reveal): remove "camps-closed" from the <body> class. */
+        body.camps-closed [data-camp-details] { display: none !important; }
+        body:not(.camps-closed) [data-camp-soon] { display: none !important; }
 
         /* ---------- Announcement bar ---------- */
         .announce { background: var(--green); color: #fff; text-align: center; font-weight: 600; font-size: 14px; padding: 9px 16px; }
@@ -351,23 +351,18 @@
 </head>
 <!--
     Camp toggle instructions:
-    - Camps visible: keep the body tag as-is.
-    - Camps hidden: add camps-closed to the body class, like this:
-      <body class="camps-closed">
-
-    Summer camp dates (the usual switch):
-    - Before the March reveal: <body class="camp-dates-hidden">
-      Shows the camp description and price, hides Sign Up and the dates/activities,
+    - Camps closed (before the March reveal): <body class="camps-closed">
+      Shows the camp description and price, hides Sign Up and the camp dates/activities,
       and shows "Camp dates and activities revealed in March".
-    - After the reveal: <body>  (remove camp-dates-hidden)
+    - Camps open (after the reveal): <body>
       Shows Sign Up and every camp date and activity.
-    Update the camp dates and names below each year before removing the class.
+    Update the camp dates and names below each year before opening camps.
 -->
-<body class="camp-dates-hidden">
+<body class="camps-closed">
     <a class="skip" href="#main">Skip to content</a>
 
     <div class="announce">
-        Now touring for Fall 2026<span data-camp data-camp-details> and registering for Summer Camps</span><span data-camp data-camp-soon> · Summer Camp dates revealed in March</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
+        Now touring for Fall 2026<span data-camp-details> and registering for Summer Camps</span><span data-camp-soon> · Summer Camp dates revealed in March</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
     </div>
 
     <header class="site-header">
@@ -394,7 +389,7 @@
             <nav class="main-nav" aria-label="Main">
                 <a href="#about">Our Mission</a>
                 <a href="#classes">Classes</a>
-                <a href="#camps" data-camp>Summer Camps</a>
+                <a href="#camps">Summer Camps</a>
                 <a href="#staff">Teachers</a>
                 <a href="#library">Parent Library</a>
                 <a href="#faq">FAQ</a>
@@ -411,7 +406,7 @@
         <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
             <a href="#about">Our Mission</a>
             <a href="#classes">Classes &amp; Pricing</a>
-            <a href="#camps" data-camp>Summer Camps</a>
+            <a href="#camps">Summer Camps</a>
             <a href="#staff">Meet Our Teachers</a>
             <a href="#library">Parent Library</a>
             <a href="#faq">FAQ</a>
@@ -438,10 +433,10 @@
                     <div class="hero-copy">
                         <p class="hero-pill">A TRADITIONAL, HANDS-ON PRESCHOOL SINCE 2010</p>
                         <h1>Where every child is a <span class="squiggle">masterpiece.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C60 2 110 18 160 9s100-6 136 2" fill="none" stroke="#F6C453" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-                        <p class="hero-sub">Patchwork Preschool<span data-camp> &amp; Summer Camps</span> · Provo, Utah</p>
+                        <p class="hero-sub">Patchwork Preschool<span> &amp; Summer Camps</span> · Provo, Utah</p>
                         <div class="hero-ctas">
                             <a href="tel:8018367904" class="btn btn-green">Call/Text to Enroll Now</a>
-                            <a href="#camps" data-camp class="btn btn-ghost">Explore Summer Camps</a>
+                            <a href="#camps" class="btn btn-ghost">Explore Summer Camps</a>
                         </div>
                     </div>
 
@@ -496,7 +491,7 @@
                             <span class="pillar-num" style="color:#2B5C7A">03</span>
                             <h3>Hands-On Learning</h3>
                             <p>We believe in traditional "learning by doing": tactile sensory experiences, cooperative play and custom discovery projects that keep active preschoolers engaged.</p>
-                            <a href="#camps" data-camp class="link-arrow">Explore summer programming →</a>
+                            <a href="#camps" class="link-arrow">Explore summer programming →</a>
                         </div>
                     </article>
                     <article class="pillar pillar-peach">
@@ -547,7 +542,7 @@
         </section>
 
         <!-- Summer Camps -->
-        <section id="camps" data-camp class="section camps">
+        <section id="camps" class="section camps">
             <div class="wrap">
                 <div class="camps-head">
                     <div class="camps-intro">
@@ -676,7 +671,7 @@
                 <div class="faq-list">
                     <details class="stitched" open>
                         <summary>What are the age requirements for enrollment?</summary>
-                        <p>Our school-year preschool classes are for children ages 3 to 5.<span data-camp> Summer Day Camps welcome children ages 3 to 7.</span> All children must be fully potty-trained before their first day.</p>
+                        <p>Our school-year preschool classes are for children ages 3 to 5.<span> Summer Day Camps welcome children ages 3 to 7.</span> All children must be fully potty-trained before their first day.</p>
                     </details>
                     <details class="stitched">
                         <summary>What is your student-to-teacher ratio?</summary>
@@ -723,7 +718,7 @@
                 <nav aria-label="Footer">
                     <a href="#about">Our Mission</a>
                     <a href="#classes">Class Pricing</a>
-                    <a href="#camps" data-camp>Summer Camps</a>
+                    <a href="#camps">Summer Camps</a>
                     <a href="#staff">Our Teachers</a>
                 </nav>
             </div>

@@ -25,6 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/pages.css">
 
     <script type="application/ld+json">
     {
@@ -78,25 +79,16 @@
     }
     </script>
 </head>
-<!--
-    Camp toggle instructions:
-    - Camps closed (before the March reveal): <body class="camps-closed">
-      Shows the camp description and price, hides Sign Up and the camp dates/activities,
-      and shows "Camp dates and activity info coming in March".
-    - Camps open (after the reveal): <body>
-      Shows Sign Up and every camp date and activity.
-    Update the camp dates and names below each year before opening camps.
--->
-<body class="camps-closed">
+<body>
     <a class="skip" href="#main">Skip to content</a>
 
     <div class="announce">
-        Now touring for Fall 2027<span data-camp-details></span><span data-camp-soon> · Summer Camp info coming in March</span> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
+        Now touring for Fall 2027 · <a href="/summer-camps/">Summer Camps for ages 3–7</a> · <a href="tel:8018367904">Call or text (801) 836-7904</a>
     </div>
 
     <header class="site-header">
         <div class="wrap header-row">
-            <a href="#" class="brand" aria-label="Patchwork Preschool, back to top">
+            <a href="/" class="brand" aria-label="Patchwork Preschool, back to top">
                 <svg viewBox="0 0 40 40" aria-hidden="true">
                     <rect x="1" y="1" width="18" height="18" rx="4" fill="#A9CDEB"/>
                     <rect x="21" y="1" width="18" height="18" rx="4" fill="#F6D98C"/>
@@ -116,13 +108,12 @@
             </a>
 
             <nav class="main-nav" aria-label="Main">
-                <a href="#about">Our Mission</a>
-                <a href="#classes">Classes</a>
-                <a href="#camps">Summer Camps</a>
-                <a href="#staff">Teachers</a>
-                <a href="#library">Parent Library</a>
-                <a href="#faq">FAQ</a>
-                <a href="#contact">Contact</a>
+                <a href="/about/">About</a>
+                <a href="/classes/">Classes</a>
+                <a href="/summer-camps/">Summer Camps</a>
+                <a href="/#library">Parent Library</a>
+                <a href="/faq/">FAQ</a>
+                <a href="/contact-us/">Contact</a>
             </nav>
 
             <div class="header-actions">
@@ -133,13 +124,12 @@
             </div>
         </div>
         <nav id="mobile-nav" class="mobile-nav" aria-label="Main" hidden>
-            <a href="#about">Our Mission</a>
-            <a href="#classes">Classes &amp; Pricing</a>
-            <a href="#camps">Summer Camps</a>
-            <a href="#staff">Meet Our Teachers</a>
-            <a href="#library">Parent Library</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact Us</a>
+            <a href="/about/">About Us &amp; Our Teachers</a>
+            <a href="/classes/">Classes &amp; Tuition</a>
+            <a href="/summer-camps/">Summer Camps</a>
+            <a href="/#library">Parent Library</a>
+            <a href="/faq/">FAQ</a>
+            <a href="/contact-us/">Contact Us</a>
         </nav>
     </header>
 
@@ -164,7 +154,7 @@
                         <p class="hero-sub">Patchwork Preschool<span> &amp; Summer Camps</span> · Provo, Utah</p>
                         <div class="hero-ctas">
                             <a href="tel:8018367904" class="btn btn-green">Call/Text to Enroll Now</a>
-                            <a href="#camps" class="btn btn-ghost">Explore Summer Camps</a>
+                            <a href="/summer-camps/" class="btn btn-ghost">Explore Summer Camps</a>
                         </div>
                     </div>
 
@@ -200,7 +190,7 @@
                             <span class="pillar-num" style="color:#B8541A">01</span>
                             <h3>Hands-On Learning</h3>
                             <p>We believe in traditional "learning by doing": tactile sensory experiences, cooperative play and custom discovery projects that keep active preschoolers engaged.</p>
-                            <a href="#camps" class="link-arrow">Explore summer programming →</a>
+                            <a href="/summer-camps/" class="link-arrow">Explore summer programming →</a>
                         </div>
                     </article>
                     <article class="pillar pillar-mint">
@@ -209,7 +199,7 @@
                             <span class="pillar-num" style="color:var(--green)">02</span>
                             <h3>Teaching Core Subjects</h3>
                             <p>Our balanced curriculum covers age-appropriate reading, early writing, foundational math, introductory science, music and art.</p>
-                            <a href="#classes" class="link-arrow">View Pre-K schedules →</a>
+                            <a href="/classes/" class="link-arrow">View Pre-K schedules →</a>
                         </div>
                     </article>
                     <article class="pillar pillar-butter">
@@ -218,7 +208,7 @@
                             <span class="pillar-num" style="color:#2B5C7A">03</span>
                             <h3>Individual Focus</h3>
                             <p>We believe every early learner is important and deserves specialized attention. Small groups let our teachers pace each day to your child's unique emotional and cognitive milestones.</p>
-                            <a href="#contact" class="link-arrow">Learn about specialized attention →</a>
+                            <a href="/about/" class="link-arrow">Learn about specialized attention →</a>
                         </div>
                     </article>
                     <article class="pillar pillar-peach">
@@ -227,10 +217,11 @@
                             <span class="pillar-num" style="color:#8A3F12">04</span>
                             <h3>Social Skills</h3>
                             <p>Every day, children practice sharing, taking turns, working together and making friends through peer-to-peer play. We also help them name their feelings, manage big emotions and work through disagreements kindly.</p>
-                            <a href="tel:8018367904" class="link-arrow">Schedule a classroom tour →</a>
+                            <a href="/contact-us/" class="link-arrow">Schedule a classroom tour →</a>
                         </div>
                     </article>
                 </div>
+                <p class="center" style="margin-top:32px"><a href="/about/" class="btn btn-green">More about Patchwork Preschool</a></p>
             </div>
         </section>
 
@@ -239,7 +230,7 @@
             <div class="wrap">
                 <div class="center">
                     <h2 class="section-title">Two programs, four class times</h2>
-                    <p class="lede">Learning materials and supplies are included in the tuition price. Children must be potty-trained.</p>
+                    <p class="lede">A one-time registration fee covers school supplies for the year and August tuition. Children must be potty-trained.</p>
                 </div>
                 <div class="programs">
                     <div class="program program-prek stitched">
@@ -253,7 +244,7 @@
                             <div class="time-card"><b>Mon · Wed · Fri</b><span class="t">12:30 – 3:00 PM</span><div class="price">$180<small> / month</small></div></div>
                             <div class="time-card"><b>Tue · Thu</b><span class="t">12:30 – 3:00 PM</span><div class="price">$140<small> / month</small></div></div>
                         </div>
-                        <a href="#contact" class="btn btn-ink">Enroll in Pre-K Prep</a>
+                        <a href="/contact-us/" class="btn btn-ink">Enroll in Pre-K Prep</a>
                     </div>
                     <div class="program program-learners stitched">
                         <div>
@@ -262,9 +253,10 @@
                             <p class="note">Must be 3 by the first day.</p>
                         </div>
                         <div class="time-card"><b>Tue · Thu</b><span class="t">9:00 – 11:30 AM</span><div class="price">$150<small> / month</small></div></div>
-                        <a href="#contact" class="btn btn-ink">Enroll in Early Learners</a>
+                        <a href="/contact-us/" class="btn btn-ink">Enroll in Early Learners</a>
                     </div>
                 </div>
+                <p class="center" style="margin-top:32px"><a href="/classes/" class="btn btn-green">Full class details &amp; tuition</a></p>
             </div>
         </section>
 
@@ -275,58 +267,13 @@
                     <div class="camps-intro">
                         <span class="eyebrow">Summer Day Camps · Ages 3–7</span>
                         <h2>Adventure awaits!</h2>
-                        <p>Keep the learning, playing and socializing alive all summer. Choose a morning (9:00 AM – 12:00 PM) or afternoon (1:00 – 4:00 PM) window for any camp theme. Snacks and materials are included.</p>
+                        <p>Keep the learning, playing and socializing alive all summer. Choose a morning (9:00 AM – 12:00 PM) or afternoon (1:00 – 4:00 PM) window for any camp theme. Open to any child ages 3–7, and all materials are provided.</p>
                     </div>
                     <div class="camps-price">
                         <div class="big">$35 <small>per camp · $30 each for 3+ days</small></div>
-                        <a href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0" target="_blank" rel="noopener" class="btn btn-gold" data-camp-details>Sign Up Here</a>
+                        <a href="/summer-camps/" class="btn btn-gold">See summer camp details</a>
                     </div>
                 </div>
-
-                <div class="camp-soon stitched-light" data-camp-soon>
-                    <div>
-                        <span class="camp-soon-tag">Coming in March</span>
-                        <h3>Camp dates and activity info coming in March</h3>
-                        <p>This summer's themes, dates and sign-up open in March. Call or text (801) 836-7904 with any questions.</p>
-                    </div>
-                    <a href="tel:8018367904" class="btn btn-gold">Call or Text Us</a>
-                </div>
-
-                <div class="camp-grid" data-camp-details>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon"><img src="images/Provo-Preschool-Safari.png" alt="" loading="lazy"></span>
-                        <span><span class="camp-date" style="color:#F6C453">June 2</span><span class="camp-name">Backyard Safari</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon" aria-hidden="true">🎨</span>
-                        <span><span class="camp-date" style="color:#8FD3B0">June 4</span><span class="camp-name">Messy Art Madness</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon" aria-hidden="true">⛺</span>
-                        <span><span class="camp-date" style="color:#9CCBEA">June 9</span><span class="camp-name">Camping Adventure</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon"><img src="images/Provo-Preschool-Superhero.png" alt="" loading="lazy"></span>
-                        <span><span class="camp-date" style="color:#F3A26B">June 11</span><span class="camp-name">Superhero Training</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon" aria-hidden="true">🧪</span>
-                        <span><span class="camp-date" style="color:#F6C453">June 16</span><span class="camp-name">Summer Science Splash</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon"><img src="images/Provo-Preschool-Music.png" alt="" loading="lazy"></span>
-                        <span><span class="camp-date" style="color:#8FD3B0">June 18</span><span class="camp-name">Music Makers Party</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon" aria-hidden="true">📦</span>
-                        <span><span class="camp-date" style="color:#9CCBEA">June 23</span><span class="camp-name">Anything But a Box</span></span>
-                    </a>
-                    <a class="camp stitched-light" href="https://zig.kids/company/1b601de9-1d90-46d9-a928-188a1a008df0/activities" target="_blank" rel="noopener">
-                        <span class="camp-icon" aria-hidden="true">🔦</span>
-                        <span><span class="camp-date" style="color:#F3A26B">June 25</span><span class="camp-name">Shadow &amp; Light Lab</span></span>
-                    </a>
-                </div>
-                <p class="camp-note" data-camp-details>Drop-off camps run individually on the dates above. Tap a camp or "Sign Up Here" to reserve dates in our secure parent registration portal.</p>
             </div>
         </section>
 
@@ -343,7 +290,7 @@
                         <div>
                             <h3>Miss Rebecca</h3>
                             <p class="role">Owner / Head Teacher</p>
-                            <p>Teaching preschool in Provo since 2010. Holds a degree in Secondary Education from BYU and served on the Provo City School District Board of Education for 8 years (2017–2024).</p>
+                            <p>Teaching preschool in Provo since 2010. Holds a degree in Secondary Education from BYU and served on the Provo City School District Board of Education for 8 years (2017–2024), including two years as president. Mom of four boys, three of them Patchwork graduates.</p>
                         </div>
                     </div>
                     <div class="teacher stitched">
@@ -355,6 +302,7 @@
                         </div>
                     </div>
                 </div>
+                <p class="center" style="margin-top:32px"><a href="/about/#teachers" class="btn btn-green">Meet our teachers</a></p>
             </div>
         </section>
 
@@ -414,6 +362,7 @@
                         <p>Patchwork Preschool only offers part-time learning-focused preschool classes.</p>
                     </details>
                 </div>
+                <p class="center" style="margin-top:28px"><a href="/faq/" class="btn btn-green">See all questions</a></p>
             </div>
         </section>
     </main>
@@ -439,16 +388,17 @@
                     </div>
                 </div>
                 <a class="footer-map" href="https://maps.google.com/?q=1084+West+990+North+Provo+UT+84604" target="_blank" rel="noopener" aria-label="Open Patchwork Preschool in Google Maps">
-                    <img src="images/patchwork-preschool-provo-map.png" alt="Map showing Patchwork Preschool in north Provo" loading="lazy">
+                    <img src="/images/patchwork-preschool-provo-map.png" alt="Map showing Patchwork Preschool in north Provo" loading="lazy">
                 </a>
             </div>
             <div class="footer-bottom">
                 <span>© 2026 Patchwork Preschool. All rights reserved.</span>
                 <nav aria-label="Footer">
-                    <a href="#about">Our Mission</a>
-                    <a href="#classes">Class Pricing</a>
-                    <a href="#camps">Summer Camps</a>
-                    <a href="#staff">Our Teachers</a>
+                    <a href="/about/">About &amp; Teachers</a>
+                    <a href="/classes/">Classes &amp; Tuition</a>
+                    <a href="/summer-camps/">Summer Camps</a>
+                    <a href="/faq/">FAQ</a>
+                    <a href="/contact-us/">Contact</a>
                 </nav>
             </div>
         </div>

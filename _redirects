@@ -1,9 +1,4 @@
-# Old Wix page addresses -> matching sections of the new site (permanent redirects)
-/about        /#about     301
-/about/       /#about     301
-/classes      /#classes   301
-/classes/     /#classes   301
-/contact-us   /#contact   301
-/contact-us/  /#contact   301
-/general-7    /#camps     301
-/general-7/   /#camps     301
+# Old Wix page addresses that moved (permanent redirects).
+# /about, /classes and /contact-us are real pages again, so they don't need redirects.
+/general-7    /summer-camps/   301
+/general-7/   /summer-camps/   301

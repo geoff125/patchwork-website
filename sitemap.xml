@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.patchworkpreschool.com/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.patchworkpreschool.com/parent-library/how-to-choose-the-right-preschool-in-provo-utah/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
+  <url><loc>https://www.patchworkpreschool.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/classes/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/summer-camps/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/about/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/faq/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/contact-us/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.patchworkpreschool.com/parent-library/how-to-choose-the-right-preschool-in-provo-utah/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
